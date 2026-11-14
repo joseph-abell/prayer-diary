@@ -1,0 +1,781 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Annual Prayer Diary 2027 — A5 generator</title>
+<style>
+  :root{ --lh:7mm; --ink:#15171a; --rule:#c9d3e0; }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{background:#e9edf3;color:var(--ink);font-family:Georgia,"Times New Roman",serif;
+       display:flex;min-height:100vh;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+
+  /* ---------------- UI panel ---------------- */
+  #ui{flex:0 0 320px;max-width:320px;height:100vh;position:sticky;top:0;overflow:auto;background:#fff;
+      border-right:1px solid #d6dde7;padding:16px 16px 48px;
+      font:13px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  #ui h1{font-size:15px;margin:0 0 2px}
+  #ui .hint{color:#5b6675;margin:0 0 12px;font-size:12px}
+  fieldset{border:1px solid #e2e7ee;border-radius:8px;margin:0 0 12px;padding:8px 10px 12px}
+  legend{font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:#6b7684;padding:0 4px}
+  label{display:block;margin:9px 0 3px;font-size:12px;color:#3d4753;font-weight:600}
+  input[type=text],textarea,select{width:100%;padding:6px 8px;border:1px solid #cfd7e2;
+      border-radius:6px;font:inherit;font-size:13px;background:#fbfcfe;color:inherit}
+  textarea{min-height:76px;resize:vertical}
+  .chk{display:flex;align-items:center;gap:7px;margin:7px 0;font-weight:500;font-size:12.5px}
+  .chk input{margin:0}
+  button{width:100%;padding:10px;margin-top:8px;border:0;border-radius:7px;background:#1b3a63;color:#fff;
+         font:600 13px system-ui,sans-serif;cursor:pointer}
+  button.ghost{background:#eef2f8;color:#1b3a63}
+  #count{margin-top:10px;font-size:11.5px;color:#6b7684;text-align:center}
+  .legend{display:flex;flex-wrap:wrap;gap:5px 10px;margin-top:8px}
+  .legend i{display:inline-flex;align-items:center;gap:4px;font-style:normal;font-size:11px;color:#49525e}
+  .legend b{width:14px;height:8px;border:.5px solid rgba(0,0,0,.28);display:inline-block}
+
+  /* ---------------- book / pages ---------------- */
+  #book{flex:1;padding:26px 26px 80px;display:flex;flex-direction:column;align-items:center;gap:20px}
+  .page{width:148mm;height:210mm;background:#fff;padding:13mm 12mm 10mm;position:relative;overflow:hidden;
+        display:flex;flex-direction:column;box-shadow:0 8px 22px rgba(22,32,52,.16);
+        content-visibility:auto;contain-intrinsic-size:148mm 210mm;
+        break-inside:avoid;break-after:page;page-break-after:always}
+  .page:last-child{break-after:auto;page-break-after:auto}
+
+  /* ---------- day page ---------- */
+  .date{font-size:14.5pt;line-height:1.15;margin:0;font-weight:400}
+  .underline{height:3.2mm;margin:1.6mm 0 4mm;outline:.18mm solid rgba(0,0,0,.15)}
+  .celeb{font-size:11pt;line-height:1.3;font-style:italic;min-height:11mm}
+  .also{font-style:normal;font-size:8.2pt;line-height:1.35;color:#66707d;margin-top:2mm}
+  .rank{font:600 6.4pt system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;
+        color:#5d6773;margin:1.5mm 0 4mm;min-height:3mm}
+  .lines{flex:1;min-height:0;
+    background-image:repeating-linear-gradient(to bottom,
+      transparent 0, transparent calc(var(--lh) - .28mm),
+      var(--rule) calc(var(--lh) - .28mm), var(--rule) var(--lh))}
+  .pn{position:absolute;bottom:6mm;font:8pt system-ui,sans-serif;color:#9aa4b2}
+  .pn.right{right:12mm} .pn.left{left:12mm}
+
+  /* ---------- title page ---------- */
+  .front{justify-content:flex-start;text-align:center;padding-top:26mm}
+  .f-kicker{font:600 7.6pt system-ui,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:#7a8494}
+  .f-rule{height:.6mm;width:26mm;background:#1b3a63;margin:6mm auto}
+  .f-title{font-size:25pt;line-height:1.15;margin:8mm 0 4mm;font-weight:400}
+  .f-sub{font-size:10.5pt;font-style:italic;color:#4a5462;margin:0 6mm}
+  .f-year{font:400 12pt system-ui,sans-serif;letter-spacing:.32em;color:#4a5462;margin-top:8mm}
+  .f-note{text-align:left;margin-top:12mm;flex:1;display:flex;flex-direction:column;min-height:0}
+  .f-note-h{font:600 7.4pt system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;
+            color:#7a8494;margin-bottom:3mm}
+  .f-note-b{font-size:10.2pt;line-height:1.55}
+  .f-foot{font:7.6pt system-ui,sans-serif;color:#6b7684;letter-spacing:.1em;margin-top:7mm;
+          border-top:.2mm solid #e2e7ee;padding-top:3mm}
+
+  /* ---------- month page: header ---------- */
+  .month{padding-top:12mm}
+  .m-head{display:flex;align-items:flex-end;justify-content:space-between;gap:4mm}
+  .m-name{font-size:26pt;margin:0;font-weight:400;line-height:1;letter-spacing:.01em}
+  .m-year{font:400 10pt system-ui,sans-serif;letter-spacing:.28em;color:#5b6675;padding-bottom:1mm}
+  .m-bar{height:1mm;background:#1b3a63;margin:4.5mm 0 4mm}
+
+  /* ---------- month page: calendar grid ---------- */
+  .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:.4mm;
+       border:.2mm solid #dde5ee;background:#dde5ee;
+       flex:1 1 auto;min-height:calc(var(--rows,6) * 12.5mm);overflow:hidden}
+  .dow{font:600 5.6pt system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase;
+       color:#7a8494;text-align:center;padding:1.2mm 0;background:#f6f8fb}
+  .cell{background:#fff;position:relative;overflow:hidden;padding:1mm 1.1mm 2.6mm;min-height:0;
+        display:flex;flex-direction:column}
+  .cell.out{background:#fbfcfe}
+  .c-num{font:600 7.8pt system-ui,sans-serif;line-height:1;color:#2b3340}
+  .c-num.sun{color:#b3202a}
+  .cell.maj .c-num{font-weight:800}
+  .c-nm{margin-top:.8mm;font:400 4.7pt/1.16 Georgia,serif;color:#46505c;
+        display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .c-bar{position:absolute;left:0;right:0;bottom:0;height:1.7mm;outline:.12mm solid rgba(0,0,0,.16)}
+
+  /* ---------- month page: principal celebrations list ---------- */
+  .m-sub{font:600 6.8pt system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;
+         color:#7a8494;margin:4.5mm 0 1.5mm;flex:0 0 auto}
+  .m-list{list-style:none;margin:0;padding:0;flex:0 1 auto;overflow:hidden;font-size:8.2pt}
+  .m-list li{display:grid;grid-template-columns:3mm 6mm 1fr;gap:0 2.2mm;align-items:baseline;
+             padding:1.3mm 0;border-bottom:.2mm solid #eef1f6}
+  .m-dot{width:3mm;height:3mm;border:.2mm solid rgba(0,0,0,.22);align-self:center}
+  .m-d{font:600 7.6pt system-ui,sans-serif;color:#3d4753;text-align:right}
+  .m-n{line-height:1.28}
+  .m-r{display:block;font:600 5.6pt system-ui,sans-serif;letter-spacing:.13em;text-transform:uppercase;
+       color:#8b95a2;margin-top:.5mm}
+
+  /* ---------- year-at-a-glance page ---------- */
+  .yearpage{padding-top:13mm}
+  .y-head{display:flex;align-items:flex-end;justify-content:space-between}
+  .y-title{font-size:20pt;margin:0;font-weight:400;line-height:1}
+  .y-kick{font:600 7.2pt system-ui,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:#7a8494}
+  .y-bar{height:.8mm;background:#1b3a63;margin:3.5mm 0 5mm}
+  .year{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(4,1fr);
+        gap:4mm 5mm;flex:1;min-height:0}
+  .ym{display:flex;flex-direction:column;min-height:0}
+  .ym h3{font:600 7.4pt system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;
+         margin:0 0 1.4mm;color:#1b3a63}
+  .ym-g{display:grid;grid-template-columns:repeat(7,1fr);grid-template-rows:auto;
+        gap:.25mm;flex:1;min-height:0}
+  .ym-h{font:600 3.6pt system-ui,sans-serif;color:#9aa4b2;text-align:center;line-height:1.6}
+  .ym-d{position:relative;display:flex;align-items:center;justify-content:center;
+        font:400 4.5pt/1 system-ui,sans-serif;color:#3d4753;min-height:2.6mm}
+  .ym-d.sun{color:#b3202a}
+  .ym-d.maj{font-weight:700}
+  .ym-d.maj::after{content:"";position:absolute;left:8%;right:8%;bottom:0;height:.7mm;
+                   background:var(--c,#fff);outline:.08mm solid rgba(0,0,0,.15)}
+
+  /* ---------------- print ---------------- */
+  @page{size:A5;margin:0}
+  @media print{
+    body{display:block;background:#fff}
+    #ui{display:none}
+    #book{padding:0;gap:0;display:block}
+    .page{box-shadow:none;margin:0;content-visibility:visible}
+  }
+</style>
+</head>
+<body>
+
+<aside id="ui">
+  <h1>Annual Prayer Diary · 2027</h1>
+  <p class="hint">A5, one page per day. Fill the front-matter form, then print duplex.</p>
+
+  <fieldset>
+    <legend>Title page</legend>
+    <label for="f-title">Title of the book</label>
+    <input id="f-title" type="text" value="My Prayer Diary">
+    <label for="f-sub">Subtitle (optional)</label>
+    <input id="f-sub" type="text" value="A day-by-day companion for prayer">
+    <label for="f-year">Year of publication</label>
+    <input id="f-year" type="text" value="2027">
+    <label for="f-binder">Name of the bookbinder</label>
+    <input id="f-binder" type="text" value="" placeholder="e.g. J. Smith, Bookbinder">
+    <label for="f-note">A note to the reader</label>
+    <textarea id="f-note" placeholder="Leave blank to print ruled lines for handwriting."></textarea>
+  </fieldset>
+
+  <fieldset>
+    <legend>Calendar pages</legend>
+    <label for="f-week">Weeks begin on</label>
+    <select id="f-week">
+      <option value="mon" selected>Monday (UK convention)</option>
+      <option value="sun">Sunday</option>
+    </select>
+    <div class="chk"><input id="f-yearp" type="checkbox" checked><label for="f-yearp" style="margin:0">Year-at-a-glance page</label></div>
+    <div class="chk"><input id="f-cellnames" type="checkbox" checked><label for="f-cellnames" style="margin:0">Print feast names inside grid cells</label></div>
+    <div class="chk"><input id="f-list" type="checkbox" checked><label for="f-list" style="margin:0">List principal celebrations under the grid</label></div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Day pages</legend>
+    <label for="f-lh">Ruled line spacing</label>
+    <select id="f-lh">
+      <option value="6">6 mm</option>
+      <option value="7" selected>7 mm</option>
+      <option value="8">8 mm</option>
+      <option value="9">9 mm</option>
+    </select>
+    <div class="chk"><input id="f-opt" type="checkbox" checked><label for="f-opt" style="margin:0">Show optional memorials in day headings</label></div>
+    <div class="chk"><input id="f-num" type="checkbox"><label for="f-num" style="margin:0">Print page numbers (outer edge)</label></div>
+    <div class="chk"><input id="f-mult4" type="checkbox"><label for="f-mult4" style="margin:0">Pad to a multiple of 4 pages (booklet binding)</label></div>
+    <div class="legend">
+      <i><b style="background:#ffffff"></b>White</i><i><b style="background:#b3202a"></b>Red</i>
+      <i><b style="background:#1f7a3d"></b>Green</i><i><b style="background:#6b3fa0"></b>Violet</i>
+      <i><b style="background:#d98aa8"></b>Rose</i><i><b style="background:#191b1e"></b>Black</i>
+    </div>
+  </fieldset>
+
+  <button id="print">Print / Save as PDF</button>
+  <button class="ghost" id="reset">Reset to defaults</button>
+  <div id="count"></div>
+</aside>
+
+<main id="book"></main>
+
+<script>
+'use strict';
+/* ============================================================
+   1.  Calendar engine — England & Wales, 2027
+   ============================================================ */
+const YEAR = 2027;
+const MS   = 864e5;
+const U    = (y,m,d) => new Date(Date.UTC(y, m-1, d));
+const add  = (d,n) => new Date(d.getTime() + n*MS);
+const eq   = (a,b) => a.getTime() === b.getTime();
+const DN   = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const MN   = ['January','February','March','April','May','June','July','August',
+              'September','October','November','December'];
+const ord  = n => { const v=n%100, s=['th','st','nd','rd']; return n + (s[(v-20)%10] || s[v] || s[0]); };
+const esc  = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const nl2br= s => esc(s).replace(/\n/g,'<br>');
+const dim  = (y,m) => new Date(Date.UTC(y,m,0)).getUTCDate();
+
+/* colours: letter -> [hex, name] */
+const COL = { w:['#ffffff','White'], r:['#b3202a','Red'], g:['#1f7a3d','Green'],
+              v:['#6b3fa0','Violet'], rose:['#d98aa8','Rose'], b:['#191b1e','Black'] };
+const PREC = { souls:78, sol:80, feast:60, mem:40, opt:30 };
+const RN   = { souls:'Commemoration', sol:'Solemnity', feast:'Feast',
+               mem:'Memorial', opt:'Optional memorial' };
+const HOLY = new Set(['1-6','5-6','6-29','8-15','11-1','12-25']);
+
+/* --- sanctoral calendar:  M-D | name | rank(sol|feast|mem|opt|souls) | colour --- */
+const SANCT = (`
+1-2|Sts Basil the Great and Gregory Nazianzen, bishops and doctors|mem|w
+1-3|The Most Holy Name of Jesus|opt|w
+1-7|St Raymond of Penyafort, priest|opt|w
+1-12|St Aelred of Rievaulx, abbot|opt|w
+1-13|St Hilary, bishop and doctor|opt|w
+1-17|St Antony, abbot|mem|w
+1-19|St Wulstan, bishop|opt|w
+1-20|St Fabian, pope and martyr, and St Sebastian, martyr|opt|r
+1-21|St Agnes, virgin and martyr|mem|r
+1-22|St Vincent, deacon and martyr|opt|r
+1-24|St Francis de Sales, bishop and doctor|mem|w
+1-25|The Conversion of St Paul the Apostle|feast|w
+1-26|Sts Timothy and Titus, bishops|mem|w
+1-27|St Angela Merici, virgin|opt|w
+1-28|St Thomas Aquinas, priest and doctor|mem|w
+1-31|St John Bosco, priest|mem|w
+2-2|The Presentation of the Lord|feast|w
+2-3|St Blaise, bishop and martyr, and St Ansgar, bishop|opt|r
+2-5|St Agatha, virgin and martyr|mem|r
+2-6|Sts Paul Miki and Companions, martyrs|mem|r
+2-8|St Josephine Bakhita, virgin|opt|w
+2-10|St Scholastica, virgin|mem|w
+2-11|Our Lady of Lourdes|opt|w
+2-14|Sts Cyril, monk, and Methodius, bishop, patrons of Europe|feast|w
+2-17|The Seven Holy Founders of the Servite Order|opt|w
+2-21|St Peter Damian, bishop and doctor|opt|w
+2-22|The Chair of St Peter the Apostle|feast|w
+2-23|St Polycarp, bishop and martyr|mem|r
+3-4|St Casimir|opt|w
+3-7|Sts Perpetua and Felicity, martyrs|mem|r
+3-8|St John of God, religious|opt|w
+3-9|St Frances of Rome, religious|opt|w
+3-17|St Patrick, bishop, patron of Ireland|feast|w
+3-18|St Cyril of Jerusalem, bishop and doctor|opt|w
+3-19|St Joseph, spouse of the Blessed Virgin Mary|sol|w
+3-23|St Turibius of Mogrovejo, bishop|opt|w
+3-25|The Annunciation of the Lord|sol|w
+4-2|St Francis of Paola, hermit|opt|w
+4-4|St Isidore, bishop and doctor|opt|w
+4-5|St Vincent Ferrer, priest|opt|w
+4-7|St John Baptist de la Salle, priest|mem|w
+4-11|St Stanislaus, bishop and martyr|mem|r
+4-13|St Martin I, pope and martyr|opt|r
+4-21|St Anselm, bishop and doctor|opt|w
+4-23|St George, martyr, patron of England|sol|r
+4-24|St Fidelis of Sigmaringen, priest and martyr|opt|r
+4-25|St Mark, evangelist|feast|r
+4-29|St Catherine of Siena, virgin and doctor, patron of Europe|feast|w
+4-30|St Pius V, pope|opt|w
+5-1|St Joseph the Worker|opt|w
+5-2|St Athanasius, bishop and doctor|mem|w
+5-3|Sts Philip and James, apostles|feast|r
+5-4|The English Martyrs|feast|r
+5-12|Sts Nereus and Achilleus, martyrs, and St Pancras, martyr|opt|r
+5-13|Our Lady of Fatima|opt|w
+5-14|St Matthias, apostle|feast|r
+5-18|St John I, pope and martyr|opt|r
+5-19|St Dunstan, bishop|opt|w
+5-20|Our Lord Jesus Christ, the Eternal High Priest|feast|w
+5-22|St Rita of Cascia, religious|opt|w
+5-25|St Bede the Venerable, priest and doctor|mem|w
+5-26|St Philip Neri, priest|mem|w
+5-27|St Augustine of Canterbury, bishop|feast|w
+5-31|The Visitation of the Blessed Virgin Mary|feast|w
+6-1|St Justin, martyr|mem|r
+6-2|Sts Marcellinus and Peter, martyrs|opt|r
+6-3|Sts Charles Lwanga and Companions, martyrs|mem|r
+6-5|St Boniface, bishop and martyr|mem|r
+6-6|St Norbert, bishop|opt|w
+6-9|St Columba, abbot|opt|w
+6-11|St Barnabas, apostle|mem|r
+6-13|St Antony of Padua, priest and doctor|mem|w
+6-16|St Richard of Chichester, bishop|opt|w
+6-19|St Romuald, abbot|opt|w
+6-20|St Alban, martyr|opt|r
+6-21|St Aloysius Gonzaga, religious|mem|w
+6-22|Sts John Fisher, bishop, and Thomas More, martyrs|feast|r
+6-23|St Etheldreda (Audrey), abbess|opt|w
+6-24|The Nativity of St John the Baptist|sol|w
+6-27|St Cyril of Alexandria, bishop and doctor|opt|w
+6-28|St Irenaeus, bishop and martyr|mem|r
+6-29|Sts Peter and Paul, apostles|sol|r
+6-30|The First Martyrs of the Holy Roman Church|opt|r
+7-1|St Oliver Plunket, bishop and martyr|opt|r
+7-3|St Thomas, apostle|feast|r
+7-4|St Elizabeth of Portugal|opt|w
+7-5|St Antony Zaccaria, priest|opt|w
+7-6|St Maria Goretti, virgin and martyr|opt|r
+7-9|Sts Augustine Zhao Rong, priest, and Companions, martyrs|opt|r
+7-11|St Benedict, abbot, patron of Europe|feast|w
+7-13|St Henry|opt|w
+7-14|St Camillus de Lellis, priest|opt|w
+7-15|St Bonaventure, bishop and doctor|mem|w
+7-16|Our Lady of Mount Carmel|opt|w
+7-20|St Apollinaris, bishop and martyr|opt|r
+7-21|St Lawrence of Brindisi, priest and doctor|opt|w
+7-22|St Mary Magdalene|feast|w
+7-23|St Bridget, religious, patron of Europe|feast|w
+7-24|St Charbel Makhlouf, priest|opt|w
+7-25|St James, apostle|feast|r
+7-26|Sts Joachim and Anne, parents of the Blessed Virgin Mary|mem|w
+7-29|Sts Martha, Mary and Lazarus|mem|w
+7-30|St Peter Chrysologus, bishop and doctor|opt|w
+7-31|St Ignatius of Loyola, priest|mem|w
+8-1|St Alphonsus Liguori, bishop and doctor|mem|w
+8-2|St Eusebius of Vercelli, bishop|opt|w
+8-4|St John Vianney, priest|mem|w
+8-5|The Dedication of the Basilica of St Mary Major|opt|w
+8-6|The Transfiguration of the Lord|feast|w
+8-7|St Sixtus II, pope, and Companions, martyrs, and St Cajetan, priest|opt|r
+8-8|St Dominic, priest|mem|w
+8-9|St Teresa Benedicta of the Cross, virgin and martyr, patron of Europe|feast|r
+8-10|St Lawrence, deacon and martyr|feast|r
+8-11|St Clare, virgin|mem|w
+8-12|St Jane Frances de Chantal, religious|opt|w
+8-13|Sts Pontian, pope, and Hippolytus, priest, martyrs|opt|r
+8-14|St Maximilian Mary Kolbe, priest and martyr|mem|r
+8-15|The Assumption of the Blessed Virgin Mary|sol|w
+8-16|St Stephen of Hungary|opt|w
+8-19|St John Eudes, priest|opt|w
+8-20|St Bernard, abbot and doctor|mem|w
+8-21|St Pius X, pope|mem|w
+8-22|The Queenship of the Blessed Virgin Mary|mem|w
+8-23|St Rose of Lima, virgin|opt|w
+8-24|St Bartholomew, apostle|feast|r
+8-25|St Louis, and St Joseph Calasanz, priest|opt|w
+8-26|Blessed Dominic of the Mother of God Barberi, priest|opt|w
+8-27|St Monica|mem|w
+8-28|St Augustine, bishop and doctor|mem|w
+8-29|The Passion of St John the Baptist|mem|r
+8-30|St Margaret Clitherow, St Anne Line and St Margaret Ward, martyrs|opt|r
+8-31|St Aidan, bishop, and the Saints of Lindisfarne|opt|w
+9-3|St Gregory the Great, pope and doctor|feast|w
+9-4|St Cuthbert, bishop|opt|w
+9-5|St Teresa of Calcutta, virgin|opt|w
+9-8|The Nativity of the Blessed Virgin Mary|feast|w
+9-9|St Peter Claver, priest|opt|w
+9-12|The Most Holy Name of Mary|opt|w
+9-13|St John Chrysostom, bishop and doctor|mem|w
+9-14|The Exaltation of the Holy Cross|feast|r
+9-15|Our Lady of Sorrows|mem|w
+9-16|Sts Cornelius, pope, and Cyprian, bishop, martyrs|mem|r
+9-17|St Robert Bellarmine, bishop and doctor|opt|w
+9-19|St Theodore of Canterbury, bishop|opt|w
+9-20|Sts Andrew Kim Taegon, Paul Chong Hasang and Companions, martyrs|mem|r
+9-21|St Matthew, apostle and evangelist|feast|r
+9-23|St Pius of Pietrelcina, priest|mem|w
+9-24|Our Lady of Walsingham|feast|w
+9-26|Sts Cosmas and Damian, martyrs|opt|r
+9-27|St Vincent de Paul, priest|mem|w
+9-29|Sts Michael, Gabriel and Raphael, archangels|feast|w
+9-30|St Jerome, priest and doctor|mem|w
+10-1|St Therese of the Child Jesus, virgin and doctor|mem|w
+10-2|The Holy Guardian Angels|mem|w
+10-4|St Francis of Assisi|mem|w
+10-6|St Bruno, priest|opt|w
+10-7|Our Lady of the Rosary|mem|w
+10-9|St John Henry Newman, priest|feast|w
+10-10|St Paulinus of York, bishop|opt|w
+10-12|St Wilfrid, bishop|opt|w
+10-13|St Edward the Confessor|opt|w
+10-15|St Teresa of Jesus, virgin and doctor|mem|w
+10-16|St Hedwig, religious, and St Margaret Mary Alacoque, virgin|opt|w
+10-17|St Ignatius of Antioch, bishop and martyr|mem|r
+10-18|St Luke, evangelist|feast|r
+10-19|Sts John de Brebeuf and Isaac Jogues, priests, and Companions, martyrs|opt|r
+10-22|St John Paul II, pope|opt|w
+10-23|St John of Capistrano, priest|opt|w
+10-24|St Anthony Mary Claret, bishop|opt|w
+10-25|The Forty Martyrs of England and Wales|feast|r
+10-26|Sts Chad and Cedd, bishops|opt|w
+10-28|Sts Simon and Jude, apostles|feast|r
+11-1|All Saints|sol|w
+11-2|The Commemoration of All the Faithful Departed (All Souls)|souls|b
+11-3|St Winefride, virgin|opt|w
+11-4|St Charles Borromeo, bishop|mem|w
+11-7|St Willibrord, bishop|opt|w
+11-9|The Dedication of the Lateran Basilica|feast|w
+11-10|St Leo the Great, pope and doctor|mem|w
+11-11|St Martin of Tours, bishop|mem|w
+11-12|St Josaphat, bishop and martyr|mem|r
+11-15|St Albert the Great, bishop and doctor|opt|w
+11-16|St Edmund of Abingdon, bishop, and St Margaret of Scotland|opt|w
+11-17|St Hilda, abbess, St Hugh of Lincoln, bishop, and St Elizabeth of Hungary|opt|w
+11-18|The Dedication of the Basilicas of Sts Peter and Paul, apostles|opt|w
+11-21|The Presentation of the Blessed Virgin Mary|mem|w
+11-22|St Cecilia, virgin and martyr|mem|r
+11-24|Sts Andrew Dung-Lac, priest, and Companions, martyrs|mem|r
+11-30|St Andrew, apostle, patron of Scotland|feast|r
+12-3|St Francis Xavier, priest|mem|w
+12-4|St John Damascene, priest and doctor|opt|w
+12-6|St Nicholas, bishop|opt|w
+12-7|St Ambrose, bishop and doctor|mem|w
+12-8|The Immaculate Conception of the Blessed Virgin Mary|sol|w
+12-9|St Juan Diego Cuauhtlatoatzin|opt|w
+12-10|Our Lady of Loreto|opt|w
+12-11|St Damasus I, pope|opt|w
+12-12|Our Lady of Guadalupe|opt|w
+12-13|St Lucy, virgin and martyr|mem|r
+12-14|St John of the Cross, priest and doctor|mem|w
+12-21|St Peter Canisius, priest and doctor|opt|w
+12-23|St John of Kanty, priest|opt|w
+12-26|St Stephen, the first martyr|feast|r
+12-27|St John, apostle and evangelist|feast|w
+12-28|The Holy Innocents, martyrs|feast|r
+12-29|St Thomas Becket, bishop and martyr|feast|r
+12-31|St Sylvester I, pope|opt|w
+`).trim().split('\n').map(line => {
+  const [k, name, rank, c] = line.split('|');
+  const [m, d] = k.split('-').map(Number);
+  return { m, d, name: name.trim(), rank: rank.trim(), c: (c || 'w').trim() };
+});
+
+function easter(y){
+  const a=y%19, b=Math.floor(y/100), c=y%100, d=Math.floor(b/4), e=b%4,
+        f=Math.floor((b+8)/25), g=Math.floor((b-f+1)/3), h=(19*a+b-d-g+15)%30,
+        i=Math.floor(c/4), k=c%4, l=(32+2*e+2*i-h-k)%7, m=Math.floor((a+11*h+22*l)/451),
+        mo=Math.floor((h+l-7*m+114)/31), da=(h+l-7*m+114)%31+1;
+  return U(y, mo, da);
+}
+
+function buildCalendar(y){
+  const E = easter(y);
+  const ash = add(E,-46), palm = add(E,-7), hThu = add(E,-3), gFri = add(E,-2), hSat = add(E,-1);
+  const asc = add(E,39), pent = add(E,49), trin = add(E,56), corp = add(E,63), heart = add(E,68);
+  let bapt = U(y,1,7); while (bapt.getUTCDay() !== 0) bapt = add(bapt,1);
+  let adv1 = U(y,11,27); while (adv1.getUTCDay() !== 0) adv1 = add(adv1,1);
+  const ck = add(adv1,-7), firstOT = add(bapt,7), ashSun = add(ash,4);
+
+  const ranges = [
+    [U(y,1,1), bapt, 'xmas'], [add(bapt,1), add(ash,-1), 'ot'],
+    [ash, add(hThu,-1), 'lent'], [hThu, add(E,7), 'easter'],
+    [add(E,8), add(pent,-1), 'easter'], [add(pent,1), add(adv1,-1), 'ot'],
+    [adv1, U(y,12,24), 'advent'], [U(y,12,25), U(y,12,31), 'xmas']
+  ];
+  const season = d => { for (const r of ranges) if (d >= r[0] && d <= r[1]) return r[2]; return 'ot'; };
+  const seaCol = (s,d) => {
+    if (s === 'ot') return 'g';
+    if (s === 'lent')   return Math.round((d - ashSun)/(7*MS)) === 3 ? 'rose' : 'v';
+    if (s === 'advent') return Math.round((d - adv1)/(7*MS)) === 2 ? 'rose' : 'v';
+    return 'w';
+  };
+  const otNum = sun => sun < ash ? 2 + Math.round((sun - firstOT)/(7*MS))
+                                 : 34 - Math.round((ck - sun)/(7*MS));
+  const R = (name,prec,colour,rank,major) => ({ name, prec, colour, rank, major: !!major });
+
+  const map = new Map();
+  for (let d = U(y,1,1); d.getUTCFullYear() === y; d = add(d,1)){
+    const s = season(d), sun = d.getUTCDay() === 0, sc = seaCol(s,d);
+    let r;
+    if      (eq(d, U(y,12,25)))  r = R('The Nativity of the Lord', 90, 'w', 'Solemnity', 1);
+    else if (eq(d, U(y,1,1)))    r = R('Mary, the Holy Mother of God', 90, 'w', 'Solemnity', 1);
+    else if (eq(d, U(y,1,6)))    r = R('The Epiphany of the Lord', 90, 'w', 'Solemnity', 1);
+    else if (eq(d, bapt))        r = R('The Baptism of the Lord', 75, 'w', 'Feast', 1);
+    else if (eq(d, ash))         r = R('Ash Wednesday', 90, 'v', 'Weekday', 1);
+    else if (eq(d, palm))        r = R('Palm Sunday of the Passion of the Lord', 90, 'r', 'Sunday', 1);
+    else if (eq(d, hThu))        r = R('Thursday of the Lord\u2019s Supper', 100, 'w', 'Paschal Triduum', 1);
+    else if (eq(d, gFri))        r = R('Friday of the Passion of the Lord', 100, 'r', 'Paschal Triduum', 1);
+    else if (eq(d, hSat))        r = R('Holy Saturday', 100, 'v', 'Paschal Triduum', 1);
+    else if (eq(d, E))           r = R('Easter Sunday of the Resurrection of the Lord', 90, 'w', 'Solemnity', 1);
+    else if (eq(d, add(E,7)))    r = R('Second Sunday of Easter (Divine Mercy Sunday)', 90, 'w', 'Sunday', 1);
+    else if (eq(d, asc))         r = R('The Ascension of the Lord', 90, 'w', 'Solemnity', 1);
+    else if (eq(d, pent))        r = R('Pentecost Sunday', 90, 'r', 'Solemnity', 1);
+    else if (eq(d, trin))        r = R('The Most Holy Trinity', 80, 'w', 'Solemnity', 1);
+    else if (eq(d, corp))        r = R('The Most Holy Body and Blood of Christ', 80, 'w', 'Solemnity', 1);
+    else if (eq(d, heart))       r = R('The Most Sacred Heart of Jesus', 80, 'w', 'Solemnity', 1);
+    else if (eq(d, ck))          r = R('Our Lord Jesus Christ, King of the Universe', 80, 'w', 'Solemnity', 1);
+    else if (d > E && d < add(E,7)) r = R('Easter Octave \u2014 ' + DN[d.getUTCDay()], 88, 'w', 'Easter Octave', 0);
+    else if (sun){
+      let nm, pr = (s === 'ot' || s === 'xmas') ? 70 : 90;
+      if (s === 'advent')      nm = ord(Math.round((d - adv1)/(7*MS)) + 1) + ' Sunday of Advent';
+      else if (s === 'lent')   nm = ord(Math.round((d - ashSun)/(7*MS)) + 1) + ' Sunday of Lent';
+      else if (s === 'easter') nm = ord(Math.round((d - E)/(7*MS)) + 1) + ' Sunday of Easter';
+      else if (s === 'xmas')   nm = d.getUTCMonth() === 11 ? 'The Holy Family of Jesus, Mary and Joseph'
+                                                           : 'Sunday of Christmas Time';
+      else                     nm = ord(otNum(d)) + ' Sunday in Ordinary Time';
+      r = R(nm, pr, sc, 'Sunday', pr >= 90);
+    } else {
+      let nm, pr = 20;
+      if (s === 'ot')          nm = 'Weekday of Ordinary Time (Week ' + otNum(add(d,-d.getUTCDay())) + ')';
+      else if (s === 'lent')  {nm = 'Weekday of Lent'; pr = 50; }
+      else if (s === 'easter') nm = 'Weekday of Easter';
+      else if (s === 'xmas')   nm = 'Weekday of Christmas Time';
+      else if (d.getUTCDate() <= 16) nm = 'Weekday of Advent';
+      else                    {nm = 'Weekday of Advent (17\u201324 December)'; pr = 50; }
+      r = R(nm, pr, sc, 'Weekday', 0);
+    }
+    map.set(d.getTime(), r);
+  }
+
+  const ann = U(y,3,25);
+  const annDate = (ann >= palm && ann <= add(E,6)) ? add(E,8) : ann;
+  for (const e of SANCT){
+    const dt = (e.m === 3 && e.d === 25) ? annDate : U(y, e.m, e.d);
+    const key = dt.getTime(), cur = map.get(key), pr = PREC[e.rank];
+    if (pr > cur.prec){
+      map.set(key, { name:e.name, prec:pr, colour:e.c || seaCol(season(dt), dt),
+                     rank:RN[e.rank], major: pr >= 60,
+                     other: cur.prec <= 50 ? cur.name : null });
+    } else if (pr >= 30 && cur.prec <= 50){
+      cur.other = cur.other ? cur.other + ' \u00b7 ' + e.name : e.name;
+    }
+  }
+  return map;
+}
+const CAL = buildCalendar(YEAR);
+
+/* ============================================================
+   2.  Short names for the calendar grid
+   ============================================================ */
+const SHORT = {
+  'The Nativity of the Lord':'Nativity of the Lord',
+  'Mary, the Holy Mother of God':'Mary, Mother of God',
+  'The Epiphany of the Lord':'Epiphany',
+  'The Baptism of the Lord':'Baptism of the Lord',
+  'Palm Sunday of the Passion of the Lord':'Palm Sunday',
+  'Thursday of the Lord\u2019s Supper':'Maundy Thursday',
+  'Friday of the Passion of the Lord':'Good Friday',
+  'Easter Sunday of the Resurrection of the Lord':'Easter Sunday',
+  'Second Sunday of Easter (Divine Mercy Sunday)':'Divine Mercy Sunday',
+  'The Ascension of the Lord':'Ascension',
+  'Pentecost Sunday':'Pentecost',
+  'The Most Holy Trinity':'Trinity Sunday',
+  'The Most Holy Body and Blood of Christ':'Corpus Christi',
+  'The Most Sacred Heart of Jesus':'Sacred Heart',
+  'Our Lord Jesus Christ, King of the Universe':'Christ the King',
+  'The Holy Family of Jesus, Mary and Joseph':'Holy Family',
+  'The Presentation of the Lord':'Presentation',
+  'The Annunciation of the Lord':'Annunciation',
+  'The Transfiguration of the Lord':'Transfiguration',
+  'The Exaltation of the Holy Cross':'Holy Cross',
+  'The Assumption of the Blessed Virgin Mary':'Assumption',
+  'The Immaculate Conception of the Blessed Virgin Mary':'Immaculate Conception',
+  'The Nativity of St John the Baptist':'Birth of John the Baptist',
+  'The Conversion of St Paul the Apostle':'Conversion of St Paul',
+  'The Chair of St Peter the Apostle':'Chair of St Peter',
+  'The Visitation of the Blessed Virgin Mary':'Visitation',
+  'Sts Peter and Paul, apostles':'Sts Peter & Paul',
+  'The Passion of St John the Baptist':'Passion of John the Baptist',
+  'The Queenship of the Blessed Virgin Mary':'Queenship of Mary',
+  'The Nativity of the Blessed Virgin Mary':'Birth of Mary',
+  'The Most Holy Name of Mary':'Holy Name of Mary',
+  'Sts Michael, Gabriel and Raphael, archangels':'Archangels',
+  'The Holy Guardian Angels':'Guardian Angels',
+  'The Commemoration of All the Faithful Departed (All Souls)':'All Souls',
+  'The Dedication of the Lateran Basilica':'Lateran Basilica',
+  'Our Lord Jesus Christ, the Eternal High Priest':'Eternal High Priest',
+  'The Forty Martyrs of England and Wales':'Forty Martyrs',
+  'The Dedication of the Basilica of St Mary Major':'St Mary Major',
+  'The Dedication of the Basilicas of Sts Peter and Paul, apostles':'Basilicas of Peter & Paul'
+};
+function shortName(n){
+  if (SHORT[n]) return SHORT[n];
+  return n
+    .replace(/,?\s*patrons? of [A-Za-z ]+$/,'')
+    .replace(/ the Blessed Virgin Mary/g,'BVM')
+    .replace(/^The /,'')
+    .replace(/^Sts /,'SS ')
+    .replace(/,\s*(virgin and martyr|virgin and doctor|virgin|bishop and martyr|bishop and doctor|bishop|priest and martyr|priest and doctor|priest|deacon and martyr|abbot|abbess|religious|pope and martyr|pope|martyr|apostle|apostles)$/,'')
+    .trim();
+}
+
+/* ============================================================
+   3.  Pagination — months always begin on a right-hand page
+   ============================================================ */
+function layout(cfg){
+  const pages = [{ t:'front' }];                        /* page 1                  */
+  if (cfg.yearPage){                                    /* year grid on a recto    */
+    if (pages.length % 2 === 0) pages.push({ t:'blank' });
+    pages.push({ t:'year' });
+  }
+  for (let m = 1; m <= 12; m++){
+    /* pad so the month opener always falls on an odd (recto) page */
+    if (pages.length % 2 === 1) pages.push({ t:'blank' });   /* last page odd  -> 1 blank */
+    else                        pages.push({ t:'blank' }, { t:'blank' }); /* even -> 2 blanks */
+    pages.push({ t:'month', m });
+    pages.push({ t:'blank' });                          /* blank verso after opener */
+    for (let d = U(YEAR,m,1); d.getUTCMonth() === m-1; d = add(d,1))
+      pages.push({ t:'day', date:d, rec:CAL.get(d.getTime()) });
+  }
+  const mod = cfg.mult4 ? 4 : 2;
+  while (pages.length % mod) pages.push({ t:'blank' });
+  return pages;
+}
+
+/* ============================================================
+   4.  Markup
+   ============================================================ */
+function frontHTML(cfg){
+  const note = cfg.note.trim();
+  return `<section class="page front">
+    <div class="f-kicker">Annual Prayer Diary</div>
+    <div class="f-rule"></div>
+    <h1 class="f-title">${esc(cfg.title)}</h1>
+    ${cfg.sub ? `<p class="f-sub">${esc(cfg.sub)}</p>` : ''}
+    <div class="f-year">${esc(cfg.year)}</div>
+    <div class="f-note">
+      <div class="f-note-h">A note to the reader</div>
+      ${note ? `<div class="f-note-b">${nl2br(note)}</div>` : `<div class="lines"></div>`}
+    </div>
+    <div class="f-foot">${cfg.binder ? 'Bound by ' + esc(cfg.binder) : ''}</div>
+  </section>`;
+}
+
+function yearHTML(cfg){
+  let out = '';
+  for (let m = 1; m <= 12; m++){
+    const lead = (U(YEAR,m,1).getUTCDay() - (cfg.mon ? 1 : 0) + 7) % 7;
+    const dow  = cfg.mon ? ['M','T','W','T','F','S','S'] : ['S','M','T','W','T','F','S'];
+    let g = dow.map(h => `<div class="ym-h">${h}</div>`).join('');
+    for (let i = 0; i < lead; i++) g += '<div class="ym-d"></div>';
+    for (let d = 1; d <= dim(YEAR,m); d++){
+      const dt = U(YEAR,m,d), r = CAL.get(dt.getTime()), sun = dt.getUTCDay() === 0;
+      g += `<div class="ym-d${sun?' sun':''}${r.major?' maj':''}"
+              style="--c:${COL[r.colour][0]}">${d}</div>`;
+    }
+    out += `<div class="ym"><h3>${MN[m-1]}</h3><div class="ym-g">${g}</div></div>`;
+  }
+  return `<section class="page yearpage">
+    <div class="y-head">
+      <div><div class="y-kick">The Year at a Glance</div><h1 class="y-title">${YEAR}</h1></div>
+      <div class="m-year">England &amp; Wales</div>
+    </div>
+    <div class="y-bar"></div>
+    <div class="year">${out}</div>
+  </section>`;
+}
+
+function monthHTML(m, cfg){
+  const lead = (U(YEAR,m,1).getUTCDay() - (cfg.mon ? 1 : 0) + 7) % 7;
+  const dow  = cfg.mon ? ['Mon','Tue','Wed','Thu','Fri','Sat','Sun']
+                       : ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  const cells = [];
+  for (let i = 0; i < lead; i++) cells.push(null);
+  for (let d = 1; d <= dim(YEAR,m); d++) cells.push(d);
+  while (cells.length % 7) cells.push(null);
+
+  let grid = dow.map(h => `<div class="dow">${h}</div>`).join('');
+  const ev = [];
+  for (const d of cells){
+    if (d === null){ grid += '<div class="cell out"></div>'; continue; }
+    const dt = U(YEAR,m,d), r = CAL.get(dt.getTime()), sun = dt.getUTCDay() === 0;
+    if (r.major) ev.push({ d, r });
+    const name = (cfg.cellNames && (r.major || sun))
+      ? `<div class="c-nm">${esc(shortName(r.name))}</div>` : '';
+    grid += `<div class="cell${r.major?' maj':''}">
+      <div class="c-num${sun?' sun':''}">${d}</div>${name}
+      <span class="c-bar" style="background:${COL[r.colour][0]}"></span></div>`;
+  }
+
+  const list = cfg.list && ev.length ? `
+    <div class="m-sub">Principal celebrations</div>
+    <ul class="m-list">${ev.map(({d,r}) => `
+      <li>
+        <span class="m-dot" style="background:${COL[r.colour][0]}"></span>
+        <span class="m-d">${d}</span>
+        <span class="m-n">${esc(r.name)}<span class="m-r">${esc(r.rank)}${
+          HOLY.has(m + '-' + d) ? ' \u00b7 Holy Day of Obligation' : ''}</span></span>
+      </li>`).join('')}</ul>` : '';
+
+  return `<section class="page month">
+    <div class="m-head">
+      <h1 class="m-name">${MN[m-1]}</h1>
+      <div class="m-year">${YEAR}</div>
+    </div>
+    <div class="m-bar"></div>
+    <div class="cal" style="--rows:${cells.length/7}">${grid}</div>
+    ${list}
+  </section>`;
+}
+
+function dayHTML(date, r, num, cfg){
+  const uk = `${DN[date.getUTCDay()]} ${date.getUTCDate()} ${MN[date.getUTCMonth()]} ${date.getUTCFullYear()}`;
+  const holy = HOLY.has((date.getUTCMonth()+1) + '-' + date.getUTCDate());
+  const also = (cfg.showOpt && r.other) ? `<div class="also">Also today: ${esc(r.other)}</div>` : '';
+  return `<section class="page day">
+    <h2 class="date">${uk}</h2>
+    <div class="underline" style="background:${COL[r.colour][0]}"></div>
+    <div class="celeb">${esc(r.name)}${also}</div>
+    <div class="rank">${esc(r.rank)} \u00b7 ${COL[r.colour][1]}${holy ? ' \u00b7 Holy Day of Obligation' : ''}</div>
+    <div class="lines"></div>
+    ${cfg.numbers ? `<div class="pn ${num % 2 ? 'right' : 'left'}">${num}</div>` : ''}
+  </section>`;
+}
+
+/* ============================================================
+   5.  Render / form
+   ============================================================ */
+const $  = s => document.querySelector(s);
+const book = $('#book');
+
+function readCfg(){
+  return {
+    title:  ($('#f-title').value.trim()  || 'Prayer Diary'),
+    sub:    $('#f-sub').value.trim(),
+    year:   ($('#f-year').value.trim()   || String(YEAR)),
+    binder: $('#f-binder').value.trim(),
+    note:   $('#f-note').value,
+    lh:     $('#f-lh').value,
+    mon:    $('#f-week').value === 'mon',
+    yearPage: $('#f-yearp').checked,
+    cellNames:$('#f-cellnames').checked,
+    list:   $('#f-list').checked,
+    showOpt:$('#f-opt').checked,
+    numbers:$('#f-num').checked,
+    mult4:  $('#f-mult4').checked
+  };
+}
+
+function render(){
+  const cfg = readCfg();
+  book.style.setProperty('--lh', cfg.lh + 'mm');
+  const pages = layout(cfg);
+  const out = new Array(pages.length);
+  for (let i = 0; i < pages.length; i++){
+    const p = pages[i], n = i + 1;
+    out[i] = p.t === 'front' ? frontHTML(cfg)
+           : p.t === 'year'  ? yearHTML(cfg)
+           : p.t === 'month' ? monthHTML(p.m, cfg)
+           : p.t === 'day'   ? dayHTML(p.date, p.rec, n, cfg)
+           : '<section class="page blank"></section>';
+  }
+  book.innerHTML = out.join('');
+  $('#count').textContent = pages.length + ' pages \u00b7 A5';
+  try { localStorage.setItem('diary2027', JSON.stringify(cfg)); } catch(e){}
+}
+
+try {
+  const saved = JSON.parse(localStorage.getItem('diary2027') || 'null');
+  if (saved){
+    if (saved.title) $('#f-title').value = saved.title;
+    $('#f-sub').value = saved.sub || '';
+    if (saved.year) $('#f-year').value = saved.year;
+    $('#f-binder').value = saved.binder || '';
+    $('#f-note').value = saved.note || '';
+    $('#f-lh').value = saved.lh || '7';
+    $('#f-week').value = saved.mon === false ? 'sun' : 'mon';
+    $('#f-yearp').checked = saved.yearPage !== false;
+    $('#f-cellnames').checked = saved.cellNames !== false;
+    $('#f-list').checked = saved.list !== false;
+    $('#f-opt').checked = saved.showOpt !== false;
+    $('#f-num').checked = !!saved.numbers;
+    $('#f-mult4').checked = !!saved.mult4;
+  }
+} catch(e){}
+
+let t;
+$('#ui').addEventListener('input', () => { clearTimeout(t); t = setTimeout(render, 250); });
+$('#ui').addEventListener('change', () => { clearTimeout(t); t = setTimeout(render, 50); });
+$('#print').addEventListener('click', () => window.print());
+$('#reset').addEventListener('click', () => {
+  localStorage.removeItem('diary2027'); location.reload();
+});
+
+render();
+</script>
+</body>
+</html>
