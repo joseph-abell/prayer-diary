@@ -690,14 +690,14 @@ function monthHTML(m, cfg){
 }
 
 function dayHTML(date, r, num, cfg){
-  const uk = `${DN[date.getUTCDay()]} ${date.getUTCDate()} ${MN[date.getUTCMonth()]} ${date.getUTCFullYear()}`;
+  const uk = `${DN[date.getUTCDay()]} ${date.getUTCDate()} ${MN[date.getUTCMonth()]}`;
   const holy = HOLY.has((date.getUTCMonth()+1) + '-' + date.getUTCDate());
   const also = (cfg.showOpt && r.other) ? `<div class="also">Also today: ${esc(r.other)}</div>` : '';
   return `<section class="page day">
     <h2 class="date">${uk}</h2>
     <div class="underline" style="background:${COL[r.colour][0]}"></div>
     <div class="celeb">${esc(r.name)}${also}</div>
-    <div class="rank">${esc(r.rank)} \u00b7 ${COL[r.colour][1]}${holy ? ' \u00b7 Holy Day of Obligation' : ''}</div>
+    <div class="rank">${esc(r.rank)} ${holy ? ' \u00b7 Holy Day of Obligation' : ''}</div>
     <div class="lines"></div>
     ${cfg.numbers ? `<div class="pn ${num % 2 ? 'right' : 'left'}">${num}</div>` : ''}
   </section>`;
