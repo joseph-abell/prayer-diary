@@ -62,7 +62,7 @@
   .f-title{font-size:25pt;line-height:1.15;margin:8mm 0 4mm;font-weight:400}
   .f-sub{font-size:10.5pt;font-style:italic;color:#4a5462;margin:0 6mm}
   .f-year{font:400 12pt system-ui,sans-serif;letter-spacing:.32em;color:#4a5462;margin-top:8mm}
-  .f-note{text-align:left;margin-top:12mm;flex:1;display:flex;flex-direction:column;min-height:0}
+  .f-note{text-align:center;margin-top:12mm;flex:1;display:flex;flex-direction:column;min-height:0}
   .f-note-h{font:600 7.4pt system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;
             color:#7a8494;margin-bottom:3mm}
   .f-note-b{font-size:10.2pt;line-height:1.55}
@@ -612,8 +612,6 @@ function layout(cfg){
 function frontHTML(cfg){
   const note = cfg.note.trim();
   return `<section class="page front">
-    <div class="f-kicker">Annual Prayer Diary</div>
-    <div class="f-rule"></div>
     <h1 class="f-title">${esc(cfg.title)}</h1>
     ${cfg.sub ? `<p class="f-sub">${esc(cfg.sub)}</p>` : ''}
     <div class="f-year">${esc(cfg.year)}</div>
