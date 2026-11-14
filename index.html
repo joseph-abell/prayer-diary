@@ -618,7 +618,6 @@ function frontHTML(cfg){
     ${cfg.sub ? `<p class="f-sub">${esc(cfg.sub)}</p>` : ''}
     <div class="f-year">${esc(cfg.year)}</div>
     <div class="f-note">
-      <div class="f-note-h">A note to the reader</div>
       ${note ? `<div class="f-note-b">${nl2br(note)}</div>` : `<div class="lines"></div>`}
     </div>
     <div class="f-foot">${cfg.binder ? 'Bound by ' + esc(cfg.binder) : ''}</div>
