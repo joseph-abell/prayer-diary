@@ -12,7 +12,7 @@
        display:flex;min-height:100vh;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 
   /* ---------------- UI panel ---------------- */
-  #ui{flex:0 0 320px;max-width:320px;height:100vh;position:sticky;top:0;overflow:auto;background:#fff;
+  #ui{flex:0 0 340px;max-width:340px;height:100vh;position:sticky;top:0;overflow:auto;background:#fff;
       border-right:1px solid #d6dde7;padding:16px 16px 48px;
       font:13px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
   #ui h1{font-size:15px;margin:0 0 2px}
@@ -20,8 +20,9 @@
   fieldset{border:1px solid #e2e7ee;border-radius:8px;margin:0 0 12px;padding:8px 10px 12px}
   legend{font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:#6b7684;padding:0 4px}
   label{display:block;margin:9px 0 3px;font-size:12px;color:#3d4753;font-weight:600}
-  input[type=text],textarea,select{width:100%;padding:6px 8px;border:1px solid #cfd7e2;
+  input[type=text],input[type=file],textarea,select{width:100%;padding:6px 8px;border:1px solid #cfd7e2;
       border-radius:6px;font:inherit;font-size:13px;background:#fbfcfe;color:inherit}
+  input[type=file]{padding:4px;font-size:11.5px}
   textarea{min-height:76px;resize:vertical}
   .chk{display:flex;align-items:center;gap:7px;margin:7px 0;font-weight:500;font-size:12.5px}
   .chk input{margin:0}
@@ -29,6 +30,12 @@
          font:600 13px system-ui,sans-serif;cursor:pointer}
   button.ghost{background:#eef2f8;color:#1b3a63}
   #count{margin-top:10px;font-size:11.5px;color:#6b7684;text-align:center}
+  .status{font-size:11.5px;line-height:1.42;margin-top:8px;padding:8px 9px;border-radius:6px;
+          background:#f1f7f2;color:#2c5c3a}
+  .status.warn{background:#fdf6ec;color:#8a5a15}
+  .status.bad{background:#fdf1f1;color:#8a1f1f}
+  .status ul{margin:5px 0 0 14px;padding:0}
+  .status li{margin:1px 0}
   .legend{display:flex;flex-wrap:wrap;gap:5px 10px;margin-top:8px}
   .legend i{display:inline-flex;align-items:center;gap:4px;font-style:normal;font-size:11px;color:#49525e}
   .legend b{width:14px;height:8px;border:.5px solid rgba(0,0,0,.28);display:inline-block}
@@ -62,21 +69,19 @@
   .f-title{font-size:25pt;line-height:1.15;margin:8mm 0 4mm;font-weight:400}
   .f-sub{font-size:10.5pt;font-style:italic;color:#4a5462;margin:0 6mm}
   .f-year{font:400 12pt system-ui,sans-serif;letter-spacing:.32em;color:#4a5462;margin-top:8mm}
-  .f-note{text-align:center;margin-top:12mm;flex:1;display:flex;flex-direction:column;min-height:0}
+  .f-note{text-align:left;margin-top:12mm;flex:1;display:flex;flex-direction:column;min-height:0}
   .f-note-h{font:600 7.4pt system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;
             color:#7a8494;margin-bottom:3mm}
   .f-note-b{font-size:10.2pt;line-height:1.55}
   .f-foot{font:7.6pt system-ui,sans-serif;color:#6b7684;letter-spacing:.1em;margin-top:7mm;
           border-top:.2mm solid #e2e7ee;padding-top:3mm}
 
-  /* ---------- month page: header ---------- */
+  /* ---------- month page ---------- */
   .month{padding-top:12mm}
   .m-head{display:flex;align-items:flex-end;justify-content:space-between;gap:4mm}
   .m-name{font-size:26pt;margin:0;font-weight:400;line-height:1;letter-spacing:.01em}
   .m-year{font:400 10pt system-ui,sans-serif;letter-spacing:.28em;color:#5b6675;padding-bottom:1mm}
   .m-bar{height:1mm;background:#1b3a63;margin:4.5mm 0 4mm}
-
-  /* ---------- month page: calendar grid ---------- */
   .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:.4mm;
        border:.2mm solid #dde5ee;background:#dde5ee;
        flex:1 1 auto;min-height:calc(var(--rows,6) * 12.5mm);overflow:hidden}
@@ -91,8 +96,6 @@
   .c-nm{margin-top:.8mm;font:400 4.7pt/1.16 Georgia,serif;color:#46505c;
         display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
   .c-bar{position:absolute;left:0;right:0;bottom:0;height:1.7mm;outline:.12mm solid rgba(0,0,0,.16)}
-
-  /* ---------- month page: principal celebrations list ---------- */
   .m-sub{font:600 6.8pt system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;
          color:#7a8494;margin:4.5mm 0 1.5mm;flex:0 0 auto}
   .m-list{list-style:none;margin:0;padding:0;flex:0 1 auto;overflow:hidden;font-size:8.2pt}
@@ -104,7 +107,7 @@
   .m-r{display:block;font:600 5.6pt system-ui,sans-serif;letter-spacing:.13em;text-transform:uppercase;
        color:#8b95a2;margin-top:.5mm}
 
-  /* ---------- year-at-a-glance page ---------- */
+  /* ---------- year page ---------- */
   .yearpage{padding-top:13mm}
   .y-head{display:flex;align-items:flex-end;justify-content:space-between}
   .y-title{font-size:20pt;margin:0;font-weight:400;line-height:1}
@@ -115,8 +118,7 @@
   .ym{display:flex;flex-direction:column;min-height:0}
   .ym h3{font:600 7.4pt system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;
          margin:0 0 1.4mm;color:#1b3a63}
-  .ym-g{display:grid;grid-template-columns:repeat(7,1fr);grid-template-rows:auto;
-        gap:.25mm;flex:1;min-height:0}
+  .ym-g{display:grid;grid-template-columns:repeat(7,1fr);gap:.25mm;flex:1;min-height:0}
   .ym-h{font:600 3.6pt system-ui,sans-serif;color:#9aa4b2;text-align:center;line-height:1.6}
   .ym-d{position:relative;display:flex;align-items:center;justify-content:center;
         font:400 4.5pt/1 system-ui,sans-serif;color:#3d4753;min-height:2.6mm}
@@ -137,9 +139,392 @@
 </head>
 <body>
 
+<!-- ==================================================================
+     CALENDAR DATA — everything from here to the closing tag is a plain
+     CSV file. Columns: date, long_title, short_title, secondary_title,
+     type, colour, holy_day, highlight.
+     To edit outside the browser: select this block, save as
+     calendar-2027.csv, open in Excel/Numbers/Sheets, then use "Load CSV".
+     ================================================================== -->
+<script type="text/plain" id="csv-embedded">
+date,long_title,short_title,secondary_title,type,colour,holy_day,highlight
+2027-01-01,"Mary, the Holy Mother of God","Mary, Mother of God",,Solemnity,White,Y,Y
+2027-01-02,"Sts Basil the Great and Gregory Nazianzen, bishops and doctors","SS Basil & Gregory",,Memorial,White,,N
+2027-01-03,"Second Sunday after the Nativity","2nd Sun after Nativity","The Most Holy Name of Jesus",Sunday,White,,Y
+2027-01-04,"Weekday of Christmas Time","Weekday of Christmas",,Weekday,White,,N
+2027-01-05,"Weekday of Christmas Time","Weekday of Christmas",,Weekday,White,,N
+2027-01-06,"The Epiphany of the Lord",Epiphany,,Solemnity,White,Y,Y
+2027-01-07,"Weekday of Christmas Time","Weekday of Christmas","St Raymond of Penyafort, priest",Weekday,White,,N
+2027-01-08,"Weekday of Christmas Time","Weekday of Christmas",,Weekday,White,,N
+2027-01-09,"Weekday of Christmas Time","Weekday of Christmas",,Weekday,White,,N
+2027-01-10,"The Baptism of the Lord","Baptism of the Lord",,Feast,White,,Y
+2027-01-11,"Weekday of Ordinary Time (Week 1)","OT Week 1",,Weekday,Green,,N
+2027-01-12,"St Aelred of Rievaulx, abbot","St Aelred",,Optional memorial,White,,N
+2027-01-13,"St Hilary, bishop and doctor","St Hilary",,Optional memorial,White,,N
+2027-01-14,"Weekday of Ordinary Time (Week 1)","OT Week 1",,Weekday,Green,,N
+2027-01-15,"Weekday of Ordinary Time (Week 1)","OT Week 1",,Weekday,Green,,N
+2027-01-16,"Weekday of Ordinary Time (Week 1)","OT Week 1",,Weekday,Green,,N
+2027-01-17,"Second Sunday in Ordinary Time","2nd Sun of OT","St Antony, abbot",Sunday,Green,,Y
+2027-01-18,"Weekday of Ordinary Time (Week 2)","OT Week 2",,Weekday,Green,,N
+2027-01-19,"St Wulstan, bishop","St Wulstan",,Optional memorial,White,,N
+2027-01-20,"St Fabian, pope and martyr, and St Sebastian, martyr","SS Fabian & Sebastian",,Optional memorial,Red,,N
+2027-01-21,"St Agnes, virgin and martyr","St Agnes",,Memorial,Red,,N
+2027-01-22,"St Vincent, deacon and martyr","St Vincent",,Optional memorial,Red,,N
+2027-01-23,"Weekday of Ordinary Time (Week 2)","OT Week 2",,Weekday,Green,,N
+2027-01-24,"Third Sunday in Ordinary Time","3rd Sun of OT","St Francis de Sales, bishop and doctor",Sunday,Green,,Y
+2027-01-25,"The Conversion of St Paul the Apostle","Conversion of St Paul",,Feast,White,,Y
+2027-01-26,"Sts Timothy and Titus, bishops","SS Timothy & Titus",,Memorial,White,,N
+2027-01-27,"St Angela Merici, virgin","St Angela Merici",,Optional memorial,White,,N
+2027-01-28,"St Thomas Aquinas, priest and doctor","St Thomas Aquinas",,Memorial,White,,N
+2027-01-29,"Weekday of Ordinary Time (Week 3)","OT Week 3",,Weekday,Green,,N
+2027-01-30,"Weekday of Ordinary Time (Week 3)","OT Week 3",,Weekday,Green,,N
+2027-01-31,"Fourth Sunday in Ordinary Time","4th Sun of OT","St John Bosco, priest",Sunday,Green,,Y
+2027-02-01,"Weekday of Ordinary Time (Week 4)","OT Week 4",,Weekday,Green,,N
+2027-02-02,"The Presentation of the Lord","Presentation",,Feast,White,,Y
+2027-02-03,"St Blaise, bishop and martyr, and St Ansgar, bishop","SS Blaise & Ansgar",,Optional memorial,Red,,N
+2027-02-04,"Weekday of Ordinary Time (Week 4)","OT Week 4",,Weekday,Green,,N
+2027-02-05,"St Agatha, virgin and martyr","St Agatha",,Memorial,Red,,N
+2027-02-06,"Sts Paul Miki and Companions, martyrs","St Paul Miki & Comp",,Memorial,Red,,N
+2027-02-07,"Fifth Sunday in Ordinary Time","5th Sun of OT",,Sunday,Green,,Y
+2027-02-08,"St Josephine Bakhita, virgin","St Josephine Bakhita",,Optional memorial,White,,N
+2027-02-09,"Weekday of Ordinary Time (Week 5)","OT Week 5",,Weekday,Green,,N
+2027-02-10,"Ash Wednesday","Ash Wednesday","St Scholastica, virgin (omitted)",Weekday,Violet,,Y
+2027-02-11,"Thursday after Ash Wednesday","Thursday after Ash Wed",,Weekday,Violet,,N
+2027-02-12,"Friday after Ash Wednesday","Friday after Ash Wed",,Weekday,Violet,,N
+2027-02-13,"Saturday after Ash Wednesday","Saturday after Ash Wed",,Weekday,Violet,,N
+2027-02-14,"First Sunday of Lent","1st Sunday of Lent","Sts Cyril, monk, and Methodius, bishop",Sunday,Violet,,Y
+2027-02-15,"Monday of the First Week of Lent","Lent Week 1",,Weekday,Violet,,N
+2027-02-16,"Tuesday of the First Week of Lent","Lent Week 1",,Weekday,Violet,,N
+2027-02-17,"Wednesday of the First Week of Lent","Lent Week 1","The Seven Holy Founders of the Servite Order",Weekday,Violet,,N
+2027-02-18,"Thursday of the First Week of Lent","Lent Week 1",,Weekday,Violet,,N
+2027-02-19,"Friday of the First Week of Lent","Lent Week 1",,Weekday,Violet,,N
+2027-02-20,"Saturday of the First Week of Lent","Lent Week 1",,Weekday,Violet,,N
+2027-02-21,"Second Sunday of Lent","2nd Sunday of Lent","St Peter Damian, bishop and doctor",Sunday,Violet,,Y
+2027-02-22,"The Chair of St Peter the Apostle","Chair of St Peter",,Feast,White,,Y
+2027-02-23,"St Polycarp, bishop and martyr","St Polycarp",,Memorial,Red,,N
+2027-02-24,"Wednesday of the Second Week of Lent","Lent Week 2",,Weekday,Violet,,N
+2027-02-25,"Thursday of the Second Week of Lent","Lent Week 2",,Weekday,Violet,,N
+2027-02-26,"Friday of the Second Week of Lent","Lent Week 2",,Weekday,Violet,,N
+2027-02-27,"Saturday of the Second Week of Lent","Lent Week 2",,Weekday,Violet,,N
+2027-02-28,"Third Sunday of Lent","3rd Sunday of Lent",,Sunday,Violet,,Y
+2027-03-01,"Monday of the Third Week of Lent","Lent Week 3","St David, bishop (kept in Wales)",Weekday,Violet,,N
+2027-03-02,"Tuesday of the Third Week of Lent","Lent Week 3",,Weekday,Violet,,N
+2027-03-03,"Wednesday of the Third Week of Lent","Lent Week 3",,Weekday,Violet,,N
+2027-03-04,"Thursday of the Third Week of Lent","Lent Week 3","St Casimir",Weekday,Violet,,N
+2027-03-05,"Friday of the Third Week of Lent","Lent Week 3",,Weekday,Violet,,N
+2027-03-06,"Saturday of the Third Week of Lent","Lent Week 3",,Weekday,Violet,,N
+2027-03-07,"Fourth Sunday of Lent","4th Sunday of Lent","Sts Perpetua and Felicity, martyrs",Sunday,Rose,,Y
+2027-03-08,"Monday of the Fourth Week of Lent","Lent Week 4","St John of God, religious",Weekday,Violet,,N
+2027-03-09,"Tuesday of the Fourth Week of Lent","Lent Week 4","St Frances of Rome, religious",Weekday,Violet,,N
+2027-03-10,"Wednesday of the Fourth Week of Lent","Lent Week 4",,Weekday,Violet,,N
+2027-03-11,"Thursday of the Fourth Week of Lent","Lent Week 4",,Weekday,Violet,,N
+2027-03-12,"Friday of the Fourth Week of Lent","Lent Week 4",,Weekday,Violet,,N
+2027-03-13,"Saturday of the Fourth Week of Lent","Lent Week 4",,Weekday,Violet,,N
+2027-03-14,"Fifth Sunday of Lent","5th Sunday of Lent",,Sunday,Violet,,Y
+2027-03-15,"Monday of the Fifth Week of Lent","Lent Week 5",,Weekday,Violet,,N
+2027-03-16,"Tuesday of the Fifth Week of Lent","Lent Week 5",,Weekday,Violet,,N
+2027-03-17,"Wednesday of the Fifth Week of Lent","Lent Week 5","St Patrick, bishop",Weekday,Violet,,N
+2027-03-18,"Thursday of the Fifth Week of Lent","Lent Week 5","St Cyril of Jerusalem, bishop and doctor",Weekday,Violet,,N
+2027-03-19,"St Joseph, spouse of the Blessed Virgin Mary","St Joseph",,Solemnity,White,,Y
+2027-03-20,"Saturday of the Fifth Week of Lent","Lent Week 5",,Weekday,Violet,,N
+2027-03-21,"Palm Sunday of the Passion of the Lord","Palm Sunday",,Sunday,Red,,Y
+2027-03-22,"Monday of Holy Week","Holy Week",,Weekday,Violet,,Y
+2027-03-23,"Tuesday of Holy Week","Holy Week","St Turibius of Mogrovejo, bishop",Weekday,Violet,,N
+2027-03-24,"Wednesday of Holy Week","Holy Week",,Weekday,Violet,,N
+2027-03-25,"Thursday of the Lord's Supper","Maundy Thursday",,Triduum,White,,Y
+2027-03-26,"Friday of the Passion of the Lord","Good Friday",,Triduum,Red,,Y
+2027-03-27,"Holy Saturday","Holy Saturday",,Triduum,Violet,,Y
+2027-03-28,"Easter Sunday of the Resurrection of the Lord","Easter Sunday",,Solemnity,White,,Y
+2027-03-29,"Monday within the Octave of Easter","Easter Octave",,Weekday,White,,N
+2027-03-30,"Tuesday within the Octave of Easter","Easter Octave",,Weekday,White,,N
+2027-03-31,"Wednesday within the Octave of Easter","Easter Octave",,Weekday,White,,N
+2027-04-01,"Thursday within the Octave of Easter","Easter Octave",,Weekday,White,,N
+2027-04-02,"Friday within the Octave of Easter","Easter Octave","St Francis of Paola, hermit",Weekday,White,,N
+2027-04-03,"Saturday within the Octave of Easter","Easter Octave",,Weekday,White,,N
+2027-04-04,"Second Sunday of Easter (Divine Mercy Sunday)","Divine Mercy Sunday",,Sunday,White,,Y
+2027-04-05,"The Annunciation of the Lord","Annunciation","St Vincent Ferrer, priest",Solemnity,White,,Y
+2027-04-06,"Tuesday of the Second Week of Easter","Easter Week 2",,Weekday,White,,N
+2027-04-07,"St John Baptist de la Salle, priest","St John Baptist de la Salle",,Memorial,White,,N
+2027-04-08,"Thursday of the Second Week of Easter","Easter Week 2",,Weekday,White,,N
+2027-04-09,"Friday of the Second Week of Easter","Easter Week 2",,Weekday,White,,N
+2027-04-10,"Saturday of the Second Week of Easter","Easter Week 2",,Weekday,White,,N
+2027-04-11,"Third Sunday of Easter","3rd Sunday of Easter","St Stanislaus, bishop and martyr",Sunday,White,,Y
+2027-04-12,"Monday of the Third Week of Easter","Easter Week 3",,Weekday,White,,N
+2027-04-13,"Tuesday of the Third Week of Easter","Easter Week 3","St Martin I, pope and martyr",Weekday,White,,N
+2027-04-14,"Wednesday of the Third Week of Easter","Easter Week 3",,Weekday,White,,N
+2027-04-15,"Thursday of the Third Week of Easter","Easter Week 3",,Weekday,White,,N
+2027-04-16,"Friday of the Third Week of Easter","Easter Week 3",,Weekday,White,,N
+2027-04-17,"Saturday of the Third Week of Easter","Easter Week 3",,Weekday,White,,N
+2027-04-18,"Fourth Sunday of Easter","4th Sunday of Easter",,Sunday,White,,Y
+2027-04-19,"Monday of the Fourth Week of Easter","Easter Week 4",,Weekday,White,,N
+2027-04-20,"Tuesday of the Fourth Week of Easter","Easter Week 4",,Weekday,White,,N
+2027-04-21,"Wednesday of the Fourth Week of Easter","Easter Week 4","St Anselm, bishop and doctor",Weekday,White,,N
+2027-04-22,"Thursday of the Fourth Week of Easter","Easter Week 4",,Weekday,White,,N
+2027-04-23,"St George, martyr, patron of England","St George",,Solemnity,Red,,Y
+2027-04-24,"Saturday of the Fourth Week of Easter","Easter Week 4","St Fidelis of Sigmaringen, priest and martyr",Weekday,White,,N
+2027-04-25,"Fifth Sunday of Easter","5th Sunday of Easter","St Mark, evangelist (omitted)",Sunday,White,,Y
+2027-04-26,"Monday of the Fifth Week of Easter","Easter Week 5",,Weekday,White,,N
+2027-04-27,"Tuesday of the Fifth Week of Easter","Easter Week 5",,Weekday,White,,N
+2027-04-28,"Wednesday of the Fifth Week of Easter","Easter Week 5","St Peter Chanel, priest and martyr",Weekday,White,,N
+2027-04-29,"St Catherine of Siena, virgin and doctor, patron of Europe","St Catherine of Siena",,Feast,White,,Y
+2027-04-30,"Friday of the Fifth Week of Easter","Easter Week 5","St Pius V, pope",Weekday,White,,N
+2027-05-01,"Saturday of the Fifth Week of Easter","Easter Week 5","St Joseph the Worker",Weekday,White,,N
+2027-05-02,"Sixth Sunday of Easter","6th Sunday of Easter","St Athanasius, bishop and doctor",Sunday,White,,Y
+2027-05-03,"Sts Philip and James, apostles","SS Philip & James",,Feast,Red,,Y
+2027-05-04,"The English Martyrs","English Martyrs",,Feast,Red,,Y
+2027-05-05,"Wednesday of the Sixth Week of Easter","Easter Week 6",,Weekday,White,,N
+2027-05-06,"The Ascension of the Lord","Ascension",,Solemnity,White,Y,Y
+2027-05-07,"Friday of the Sixth Week of Easter","Easter Week 6",,Weekday,White,,N
+2027-05-08,"Saturday of the Sixth Week of Easter","Easter Week 6",,Weekday,White,,N
+2027-05-09,"Seventh Sunday of Easter","7th Sunday of Easter",,Sunday,White,,Y
+2027-05-10,"Monday of the Seventh Week of Easter","Easter Week 7","St John of Avila, priest and doctor",Weekday,White,,N
+2027-05-11,"Tuesday of the Seventh Week of Easter","Easter Week 7",,Weekday,White,,N
+2027-05-12,"Wednesday of the Seventh Week of Easter","Easter Week 7","Sts Nereus and Achilleus, martyrs, and St Pancras, martyr",Weekday,White,,N
+2027-05-13,"Thursday of the Seventh Week of Easter","Easter Week 7","Our Lady of Fatima",Weekday,White,,N
+2027-05-14,"St Matthias, apostle","St Matthias",,Feast,Red,,Y
+2027-05-15,"Saturday of the Seventh Week of Easter","Easter Week 7",,Weekday,White,,N
+2027-05-16,"Pentecost Sunday","Pentecost",,Solemnity,Red,Y,Y
+2027-05-17,"Mary, Mother of the Church","Mary, Mother of the Church",,Memorial,White,,N
+2027-05-18,"Tuesday of the Seventh Week in Ordinary Time","OT Week 7","St John I, pope and martyr",Weekday,Green,,N
+2027-05-19,"Wednesday of the Seventh Week in Ordinary Time","OT Week 7","St Dunstan, bishop",Weekday,Green,,N
+2027-05-20,"Our Lord Jesus Christ, the Eternal High Priest","Eternal High Priest","St Bernardine of Siena, priest",Feast,White,,Y
+2027-05-21,"Friday of the Seventh Week in Ordinary Time","OT Week 7","St Christopher Magallanes, priest, and Companions, martyrs",Weekday,Green,,N
+2027-05-22,"Saturday of the Seventh Week in Ordinary Time","OT Week 7","St Rita of Cascia, religious",Weekday,Green,,N
+2027-05-23,"The Most Holy Trinity","Trinity Sunday",,Solemnity,White,,Y
+2027-05-24,"Monday of the Eighth Week in Ordinary Time","OT Week 8",,Weekday,Green,,N
+2027-05-25,"St Bede the Venerable, priest and doctor","St Bede","St Gregory VII, pope; St Mary Magdalene de' Pazzi, virgin",Memorial,White,,N
+2027-05-26,"St Philip Neri, priest","St Philip Neri",,Memorial,White,,N
+2027-05-27,"St Augustine of Canterbury, bishop","St Augustine of Canterbury",,Feast,White,,Y
+2027-05-28,"Friday of the Eighth Week in Ordinary Time","OT Week 8",,Weekday,Green,,N
+2027-05-29,"Saturday of the Eighth Week in Ordinary Time","OT Week 8","St Paul VI, pope",Weekday,Green,,N
+2027-05-30,"The Most Holy Body and Blood of Christ","Corpus Christi",,Solemnity,White,,Y
+2027-05-31,"The Visitation of the Blessed Virgin Mary","Visitation",,Feast,White,,Y
+2027-06-01,"St Justin, martyr","St Justin",,Memorial,Red,,N
+2027-06-02,"Wednesday of the Ninth Week in Ordinary Time","OT Week 9","Sts Marcellinus and Peter, martyrs",Weekday,Green,,N
+2027-06-03,"Sts Charles Lwanga and Companions, martyrs","St Charles Lwanga",,Memorial,Red,,N
+2027-06-04,"The Most Sacred Heart of Jesus","Sacred Heart",,Solemnity,White,,Y
+2027-06-05,"St Boniface, bishop and martyr","St Boniface",,Memorial,Red,,N
+2027-06-06,"Tenth Sunday in Ordinary Time","10th Sun of OT","St Norbert, bishop",Sunday,Green,,Y
+2027-06-07,"Monday of the Tenth Week in Ordinary Time","OT Week 10",,Weekday,Green,,N
+2027-06-08,"Tuesday of the Tenth Week in Ordinary Time","OT Week 10",,Weekday,Green,,N
+2027-06-09,"Wednesday of the Tenth Week in Ordinary Time","OT Week 10","St Columba, abbot",Weekday,Green,,N
+2027-06-10,"Thursday of the Tenth Week in Ordinary Time","OT Week 10",,Weekday,Green,,N
+2027-06-11,"St Barnabas, apostle","St Barnabas",,Memorial,Red,,N
+2027-06-12,"Saturday of the Tenth Week in Ordinary Time","OT Week 10",,Weekday,Green,,N
+2027-06-13,"Eleventh Sunday in Ordinary Time","11th Sun of OT","St Antony of Padua, priest and doctor",Sunday,Green,,Y
+2027-06-14,"Monday of the Eleventh Week in Ordinary Time","OT Week 11",,Weekday,Green,,N
+2027-06-15,"Tuesday of the Eleventh Week in Ordinary Time","OT Week 11",,Weekday,Green,,N
+2027-06-16,"Wednesday of the Eleventh Week in Ordinary Time","OT Week 11","St Richard of Chichester, bishop",Weekday,Green,,N
+2027-06-17,"Thursday of the Eleventh Week in Ordinary Time","OT Week 11",,Weekday,Green,,N
+2027-06-18,"Friday of the Eleventh Week in Ordinary Time","OT Week 11",,Weekday,Green,,N
+2027-06-19,"Saturday of the Eleventh Week in Ordinary Time","OT Week 11","St Romuald, abbot",Weekday,Green,,N
+2027-06-20,"Twelfth Sunday in Ordinary Time","12th Sun of OT","St Alban, martyr",Sunday,Green,,Y
+2027-06-21,"St Aloysius Gonzaga, religious","St Aloysius Gonzaga",,Memorial,White,,N
+2027-06-22,"Sts John Fisher, bishop, and Thomas More, martyrs","SS Fisher & More",,Feast,Red,,Y
+2027-06-23,"Wednesday of the Twelfth Week in Ordinary Time","OT Week 12","St Etheldreda (Audrey), abbess",Weekday,Green,,N
+2027-06-24,"The Nativity of St John the Baptist","Birth of John the Baptist",,Solemnity,White,,Y
+2027-06-25,"Friday of the Twelfth Week in Ordinary Time","OT Week 12",,Weekday,Green,,N
+2027-06-26,"Saturday of the Twelfth Week in Ordinary Time","OT Week 12",,Weekday,Green,,N
+2027-06-27,"Thirteenth Sunday in Ordinary Time","13th Sun of OT","St Cyril of Alexandria, bishop and doctor",Sunday,Green,,Y
+2027-06-28,"St Irenaeus, bishop and martyr","St Irenaeus",,Memorial,Red,,N
+2027-06-29,"Sts Peter and Paul, apostles","SS Peter & Paul",,Solemnity,Red,Y,Y
+2027-06-30,"Wednesday of the Thirteenth Week in Ordinary Time","OT Week 13","The First Martyrs of the Holy Roman Church",Weekday,Green,,N
+2027-07-01,"Thursday of the Thirteenth Week in Ordinary Time","OT Week 13","St Oliver Plunket, bishop and martyr",Weekday,Green,,N
+2027-07-02,"Friday of the Thirteenth Week in Ordinary Time","OT Week 13",,Weekday,Green,,N
+2027-07-03,"St Thomas, apostle","St Thomas",,Feast,Red,,Y
+2027-07-04,"Fourteenth Sunday in Ordinary Time","14th Sun of OT","St Elizabeth of Portugal",Sunday,Green,,Y
+2027-07-05,"Monday of the Fourteenth Week in Ordinary Time","OT Week 14","St Antony Zaccaria, priest",Weekday,Green,,N
+2027-07-06,"Tuesday of the Fourteenth Week in Ordinary Time","OT Week 14","St Maria Goretti, virgin and martyr",Weekday,Green,,N
+2027-07-07,"Wednesday of the Fourteenth Week in Ordinary Time","OT Week 14",,Weekday,Green,,N
+2027-07-08,"Thursday of the Fourteenth Week in Ordinary Time","OT Week 14",,Weekday,Green,,N
+2027-07-09,"Friday of the Fourteenth Week in Ordinary Time","OT Week 14","Sts Augustine Zhao Rong, priest, and Companions, martyrs",Weekday,Green,,N
+2027-07-10,"Saturday of the Fourteenth Week in Ordinary Time","OT Week 14",,Weekday,Green,,N
+2027-07-11,"Fifteenth Sunday in Ordinary Time","15th Sun of OT","St Benedict, abbot, patron of Europe",Sunday,Green,,Y
+2027-07-12,"Monday of the Fifteenth Week in Ordinary Time","OT Week 15",,Weekday,Green,,N
+2027-07-13,"Tuesday of the Fifteenth Week in Ordinary Time","OT Week 15","St Henry",Weekday,Green,,N
+2027-07-14,"Wednesday of the Fifteenth Week in Ordinary Time","OT Week 15","St Camillus de Lellis, priest",Weekday,Green,,N
+2027-07-15,"St Bonaventure, bishop and doctor","St Bonaventure",,Memorial,White,,N
+2027-07-16,"Friday of the Fifteenth Week in Ordinary Time","OT Week 15","Our Lady of Mount Carmel",Weekday,Green,,N
+2027-07-17,"Saturday of the Fifteenth Week in Ordinary Time","OT Week 15",,Weekday,Green,,N
+2027-07-18,"Sixteenth Sunday in Ordinary Time","16th Sun of OT",,Sunday,Green,,Y
+2027-07-19,"Monday of the Sixteenth Week in Ordinary Time","OT Week 16",,Weekday,Green,,N
+2027-07-20,"Tuesday of the Sixteenth Week in Ordinary Time","OT Week 16","St Apollinaris, bishop and martyr",Weekday,Green,,N
+2027-07-21,"Wednesday of the Sixteenth Week in Ordinary Time","OT Week 16","St Lawrence of Brindisi, priest and doctor",Weekday,Green,,N
+2027-07-22,"St Mary Magdalene","St Mary Magdalene",,Feast,White,,Y
+2027-07-23,"St Bridget, religious, patron of Europe","St Bridget",,Feast,White,,Y
+2027-07-24,"Saturday of the Sixteenth Week in Ordinary Time","OT Week 16","St Charbel Makhlouf, priest",Weekday,Green,,N
+2027-07-25,"Seventeenth Sunday in Ordinary Time","17th Sun of OT","St James, apostle",Sunday,Green,,Y
+2027-07-26,"Sts Joachim and Anne, parents of the Blessed Virgin Mary","SS Joachim & Anne",,Memorial,White,,N
+2027-07-27,"Tuesday of the Seventeenth Week in Ordinary Time","OT Week 17",,Weekday,Green,,N
+2027-07-28,"Wednesday of the Seventeenth Week in Ordinary Time","OT Week 17",,Weekday,Green,,N
+2027-07-29,"Sts Martha, Mary and Lazarus","SS Martha, Mary & Lazarus",,Memorial,White,,N
+2027-07-30,"Friday of the Seventeenth Week in Ordinary Time","OT Week 17","St Peter Chrysologus, bishop and doctor",Weekday,Green,,N
+2027-07-31,"St Ignatius of Loyola, priest","St Ignatius Loyola",,Memorial,White,,N
+2027-08-01,"Eighteenth Sunday in Ordinary Time","18th Sun of OT","St Alphonsus Liguori, bishop and doctor",Sunday,Green,,Y
+2027-08-02,"Monday of the Eighteenth Week in Ordinary Time","OT Week 18","St Eusebius of Vercelli, bishop; St Peter Julian Eymard, priest",Weekday,Green,,N
+2027-08-03,"Tuesday of the Eighteenth Week in Ordinary Time","OT Week 18",,Weekday,Green,,N
+2027-08-04,"St John Vianney, priest","St John Vianney",,Memorial,White,,N
+2027-08-05,"Thursday of the Eighteenth Week in Ordinary Time","OT Week 18","The Dedication of the Basilica of St Mary Major",Weekday,Green,,N
+2027-08-06,"The Transfiguration of the Lord","Transfiguration",,Feast,White,,Y
+2027-08-07,"Saturday of the Eighteenth Week in Ordinary Time","OT Week 18","St Sixtus II, pope, and Companions, martyrs; St Cajetan, priest",Weekday,Green,,N
+2027-08-08,"Nineteenth Sunday in Ordinary Time","19th Sun of OT","St Dominic, priest",Sunday,Green,,Y
+2027-08-09,"St Teresa Benedicta of the Cross, virgin and martyr, patron of Europe","St Teresa Benedicta",,Feast,Red,,Y
+2027-08-10,"St Lawrence, deacon and martyr","St Lawrence",,Feast,Red,,Y
+2027-08-11,"St Clare, virgin","St Clare",,Memorial,White,,N
+2027-08-12,"Thursday of the Nineteenth Week in Ordinary Time","OT Week 19","St Jane Frances de Chantal, religious",Weekday,Green,,N
+2027-08-13,"Friday of the Nineteenth Week in Ordinary Time","OT Week 19","Sts Pontian, pope, and Hippolytus, priest, martyrs",Weekday,Green,,N
+2027-08-14,"St Maximilian Mary Kolbe, priest and martyr","St Maximilian Kolbe",,Memorial,Red,,N
+2027-08-15,"The Assumption of the Blessed Virgin Mary","Assumption",,Solemnity,White,Y,Y
+2027-08-16,"Monday of the Twentieth Week in Ordinary Time","OT Week 20","St Stephen of Hungary",Weekday,Green,,N
+2027-08-17,"Tuesday of the Twentieth Week in Ordinary Time","OT Week 20",,Weekday,Green,,N
+2027-08-18,"Wednesday of the Twentieth Week in Ordinary Time","OT Week 20",,Weekday,Green,,N
+2027-08-19,"Thursday of the Twentieth Week in Ordinary Time","OT Week 20","St John Eudes, priest",Weekday,Green,,N
+2027-08-20,"St Bernard, abbot and doctor","St Bernard",,Memorial,White,,N
+2027-08-21,"St Pius X, pope","St Pius X",,Memorial,White,,N
+2027-08-22,"Twenty-first Sunday in Ordinary Time","21st Sun of OT","The Queenship of the Blessed Virgin Mary",Sunday,Green,,Y
+2027-08-23,"Monday of the Twenty-first Week in Ordinary Time","OT Week 21","St Rose of Lima, virgin",Weekday,Green,,N
+2027-08-24,"St Bartholomew, apostle","St Bartholomew",,Feast,Red,,Y
+2027-08-25,"Wednesday of the Twenty-first Week in Ordinary Time","OT Week 21","St Louis; St Joseph Calasanz, priest",Weekday,Green,,N
+2027-08-26,"Thursday of the Twenty-first Week in Ordinary Time","OT Week 21","Blessed Dominic Barberi, priest",Weekday,Green,,N
+2027-08-27,"St Monica","St Monica",,Memorial,White,,N
+2027-08-28,"St Augustine, bishop and doctor","St Augustine",,Memorial,White,,N
+2027-08-29,"Twenty-second Sunday in Ordinary Time","22nd Sun of OT","The Passion of St John the Baptist",Sunday,Green,,Y
+2027-08-30,"Monday of the Twenty-second Week in Ordinary Time","OT Week 22","St Margaret Clitherow, St Anne Line and St Margaret Ward, martyrs",Weekday,Green,,N
+2027-08-31,"Tuesday of the Twenty-second Week in Ordinary Time","OT Week 22","St Aidan, bishop, and the Saints of Lindisfarne",Weekday,Green,,N
+2027-09-01,"Wednesday of the Twenty-second Week in Ordinary Time","OT Week 22",,Weekday,Green,,N
+2027-09-02,"Thursday of the Twenty-second Week in Ordinary Time","OT Week 22",,Weekday,Green,,N
+2027-09-03,"St Gregory the Great, pope and doctor","St Gregory the Great",,Memorial,White,,N
+2027-09-04,"Saturday of the Twenty-second Week in Ordinary Time","OT Week 22","St Cuthbert, bishop",Weekday,Green,,N
+2027-09-05,"Twenty-third Sunday in Ordinary Time","23rd Sun of OT","St Teresa of Calcutta, virgin",Sunday,Green,,Y
+2027-09-06,"Monday of the Twenty-third Week in Ordinary Time","OT Week 23",,Weekday,Green,,N
+2027-09-07,"Tuesday of the Twenty-third Week in Ordinary Time","OT Week 23",,Weekday,Green,,N
+2027-09-08,"The Nativity of the Blessed Virgin Mary","Birth of Mary",,Feast,White,,Y
+2027-09-09,"Thursday of the Twenty-third Week in Ordinary Time","OT Week 23","St Peter Claver, priest",Weekday,Green,,N
+2027-09-10,"Friday of the Twenty-third Week in Ordinary Time","OT Week 23",,Weekday,Green,,N
+2027-09-11,"Saturday of the Twenty-third Week in Ordinary Time","OT Week 23",,Weekday,Green,,N
+2027-09-12,"Twenty-fourth Sunday in Ordinary Time","24th Sun of OT","The Most Holy Name of Mary",Sunday,Green,,Y
+2027-09-13,"St John Chrysostom, bishop and doctor","St John Chrysostom",,Memorial,White,,N
+2027-09-14,"The Exaltation of the Holy Cross","Holy Cross",,Feast,Red,,Y
+2027-09-15,"Our Lady of Sorrows","Our Lady of Sorrows",,Memorial,White,,N
+2027-09-16,"Sts Cornelius, pope, and Cyprian, bishop, martyrs","SS Cornelius & Cyprian",,Memorial,Red,,N
+2027-09-17,"Friday of the Twenty-fourth Week in Ordinary Time","OT Week 24","St Robert Bellarmine, bishop and doctor",Weekday,Green,,N
+2027-09-18,"Saturday of the Twenty-fourth Week in Ordinary Time","OT Week 24",,Weekday,Green,,N
+2027-09-19,"Twenty-fifth Sunday in Ordinary Time","25th Sun of OT","St Theodore of Canterbury, bishop",Sunday,Green,,Y
+2027-09-20,"Sts Andrew Kim Taegon, Paul Chong Hasang and Companions, martyrs","Korean Martyrs",,Memorial,Red,,N
+2027-09-21,"St Matthew, apostle and evangelist","St Matthew",,Feast,Red,,Y
+2027-09-22,"Wednesday of the Twenty-fifth Week in Ordinary Time","OT Week 25",,Weekday,Green,,N
+2027-09-23,"St Pius of Pietrelcina, priest","St Pio",,Memorial,White,,N
+2027-09-24,"Our Lady of Walsingham","Our Lady of Walsingham",,Feast,White,,Y
+2027-09-25,"Saturday of the Twenty-fifth Week in Ordinary Time","OT Week 25",,Weekday,Green,,N
+2027-09-26,"Twenty-sixth Sunday in Ordinary Time","26th Sun of OT","Sts Cosmas and Damian, martyrs",Sunday,Green,,Y
+2027-09-27,"St Vincent de Paul, priest","St Vincent de Paul",,Memorial,White,,N
+2027-09-28,"Tuesday of the Twenty-sixth Week in Ordinary Time","OT Week 26",,Weekday,Green,,N
+2027-09-29,"Sts Michael, Gabriel and Raphael, archangels","Archangels",,Feast,White,,Y
+2027-09-30,"St Jerome, priest and doctor","St Jerome",,Memorial,White,,N
+2027-10-01,"St Therese of the Child Jesus, virgin and doctor","St Therese of Lisieux",,Memorial,White,,N
+2027-10-02,"The Holy Guardian Angels","Guardian Angels",,Memorial,White,,N
+2027-10-03,"Twenty-seventh Sunday in Ordinary Time","27th Sun of OT",,Sunday,Green,,Y
+2027-10-04,"St Francis of Assisi","St Francis of Assisi",,Memorial,White,,N
+2027-10-05,"Tuesday of the Twenty-seventh Week in Ordinary Time","OT Week 27",,Weekday,Green,,N
+2027-10-06,"Wednesday of the Twenty-seventh Week in Ordinary Time","OT Week 27","St Bruno, priest",Weekday,Green,,N
+2027-10-07,"Our Lady of the Rosary","Our Lady of the Rosary",,Memorial,White,,N
+2027-10-08,"Friday of the Twenty-seventh Week in Ordinary Time","OT Week 27",,Weekday,Green,,N
+2027-10-09,"St John Henry Newman, priest","St John Henry Newman",,Feast,White,,Y
+2027-10-10,"Twenty-eighth Sunday in Ordinary Time","28th Sun of OT","St Paulinus of York, bishop",Sunday,Green,,Y
+2027-10-11,"Monday of the Twenty-eighth Week in Ordinary Time","OT Week 28",,Weekday,Green,,N
+2027-10-12,"Tuesday of the Twenty-eighth Week in Ordinary Time","OT Week 28","St Wilfrid, bishop",Weekday,Green,,N
+2027-10-13,"Wednesday of the Twenty-eighth Week in Ordinary Time","OT Week 28","St Edward the Confessor",Weekday,Green,,N
+2027-10-14,"Thursday of the Twenty-eighth Week in Ordinary Time","OT Week 28","St Callistus I, pope and martyr",Weekday,Green,,N
+2027-10-15,"St Teresa of Jesus, virgin and doctor","St Teresa of Avila",,Memorial,White,,N
+2027-10-16,"Saturday of the Twenty-eighth Week in Ordinary Time","OT Week 28","St Hedwig, religious; St Margaret Mary Alacoque, virgin",Weekday,Green,,N
+2027-10-17,"Twenty-ninth Sunday in Ordinary Time","29th Sun of OT","St Ignatius of Antioch, bishop and martyr",Sunday,Green,,Y
+2027-10-18,"St Luke, evangelist","St Luke",,Feast,Red,,Y
+2027-10-19,"Tuesday of the Twenty-ninth Week in Ordinary Time","OT Week 29","Sts John de Brebeuf and Isaac Jogues, priests, and Companions, martyrs",Weekday,Green,,N
+2027-10-20,"Wednesday of the Twenty-ninth Week in Ordinary Time","OT Week 29",,Weekday,Green,,N
+2027-10-21,"Thursday of the Twenty-ninth Week in Ordinary Time","OT Week 29",,Weekday,Green,,N
+2027-10-22,"Friday of the Twenty-ninth Week in Ordinary Time","OT Week 29","St John Paul II, pope",Weekday,Green,,N
+2027-10-23,"Saturday of the Twenty-ninth Week in Ordinary Time","OT Week 29","St John of Capistrano, priest",Weekday,Green,,N
+2027-10-24,"Thirtieth Sunday in Ordinary Time","30th Sun of OT","St Anthony Mary Claret, bishop",Sunday,Green,,Y
+2027-10-25,"The Forty Martyrs of England and Wales","Forty Martyrs",,Feast,Red,,Y
+2027-10-26,"Tuesday of the Thirtieth Week in Ordinary Time","OT Week 30","Sts Chad and Cedd, bishops",Weekday,Green,,N
+2027-10-27,"Wednesday of the Thirtieth Week in Ordinary Time","OT Week 30",,Weekday,Green,,N
+2027-10-28,"Sts Simon and Jude, apostles","SS Simon & Jude",,Feast,Red,,Y
+2027-10-29,"Friday of the Thirtieth Week in Ordinary Time","OT Week 30",,Weekday,Green,,N
+2027-10-30,"Saturday of the Thirtieth Week in Ordinary Time","OT Week 30",,Weekday,Green,,N
+2027-10-31,"Thirty-first Sunday in Ordinary Time","31st Sun of OT",,Sunday,Green,,Y
+2027-11-01,"All Saints","All Saints",,Solemnity,White,Y,Y
+2027-11-02,"The Commemoration of All the Faithful Departed (All Souls)","All Souls",,Commemoration,Violet,,Y
+2027-11-03,"Wednesday of the Thirty-first Week in Ordinary Time","OT Week 31","St Winefride, virgin",Weekday,Green,,N
+2027-11-04,"St Charles Borromeo, bishop","St Charles Borromeo",,Memorial,White,,N
+2027-11-05,"Friday of the Thirty-first Week in Ordinary Time","OT Week 31",,Weekday,Green,,N
+2027-11-06,"Saturday of the Thirty-first Week in Ordinary Time","OT Week 31",,Weekday,Green,,N
+2027-11-07,"Thirty-second Sunday in Ordinary Time","32nd Sun of OT","St Willibrord, bishop",Sunday,Green,,Y
+2027-11-08,"Monday of the Thirty-second Week in Ordinary Time","OT Week 32",,Weekday,Green,,N
+2027-11-09,"The Dedication of the Lateran Basilica","Lateran Basilica",,Feast,White,,Y
+2027-11-10,"St Leo the Great, pope and doctor","St Leo the Great",,Memorial,White,,N
+2027-11-11,"St Martin of Tours, bishop","St Martin of Tours",,Memorial,White,,N
+2027-11-12,"St Josaphat, bishop and martyr","St Josaphat",,Memorial,Red,,N
+2027-11-13,"Saturday of the Thirty-second Week in Ordinary Time","OT Week 32",,Weekday,Green,,N
+2027-11-14,"Thirty-third Sunday in Ordinary Time","33rd Sun of OT",,Sunday,Green,,Y
+2027-11-15,"Monday of the Thirty-third Week in Ordinary Time","OT Week 33","St Albert the Great, bishop and doctor",Weekday,Green,,N
+2027-11-16,"Tuesday of the Thirty-third Week in Ordinary Time","OT Week 33","St Edmund of Abingdon, bishop; St Margaret of Scotland",Weekday,Green,,N
+2027-11-17,"Wednesday of the Thirty-third Week in Ordinary Time","OT Week 33","St Hilda, abbess; St Hugh of Lincoln, bishop; St Elizabeth of Hungary",Weekday,Green,,N
+2027-11-18,"Thursday of the Thirty-third Week in Ordinary Time","OT Week 33","The Dedication of the Basilicas of Sts Peter and Paul, apostles",Weekday,Green,,N
+2027-11-19,"Friday of the Thirty-third Week in Ordinary Time","OT Week 33",,Weekday,Green,,N
+2027-11-20,"Saturday of the Thirty-third Week in Ordinary Time","OT Week 33",,Weekday,Green,,N
+2027-11-21,"Our Lord Jesus Christ, King of the Universe","Christ the King","The Presentation of the Blessed Virgin Mary (omitted)",Solemnity,White,,Y
+2027-11-22,"Monday of the Thirty-fourth Week in Ordinary Time","OT Week 34","St Cecilia, virgin and martyr",Weekday,Green,,N
+2027-11-23,"Tuesday of the Thirty-fourth Week in Ordinary Time","OT Week 34","St Clement I, pope and martyr; St Columban, abbot",Weekday,Green,,N
+2027-11-24,"Wednesday of the Thirty-fourth Week in Ordinary Time","OT Week 34","Sts Andrew Dung-Lac, priest, and Companions, martyrs",Weekday,Green,,N
+2027-11-25,"Thursday of the Thirty-fourth Week in Ordinary Time","OT Week 34","St Catherine of Alexandria, virgin and martyr",Weekday,Green,,N
+2027-11-26,"Friday of the Thirty-fourth Week in Ordinary Time","OT Week 34",,Weekday,Green,,N
+2027-11-27,"Saturday of the Thirty-fourth Week in Ordinary Time","OT Week 34",,Weekday,Green,,N
+2027-11-28,"First Sunday of Advent","1st Sunday of Advent",,Sunday,Violet,,Y
+2027-11-29,"Monday of the First Week of Advent","Advent Week 1",,Weekday,Violet,,N
+2027-11-30,"St Andrew, apostle, patron of Scotland","St Andrew",,Feast,Red,,Y
+2027-12-01,"Wednesday of the First Week of Advent","Advent Week 1",,Weekday,Violet,,N
+2027-12-02,"Thursday of the First Week of Advent","Advent Week 1",,Weekday,Violet,,N
+2027-12-03,"St Francis Xavier, priest","St Francis Xavier",,Memorial,White,,N
+2027-12-04,"Saturday of the First Week of Advent","Advent Week 1","St John Damascene, priest and doctor",Weekday,Violet,,N
+2027-12-05,"Second Sunday of Advent","2nd Sunday of Advent",,Sunday,Violet,,Y
+2027-12-06,"Monday of the Second Week of Advent","Advent Week 2","St Nicholas, bishop",Weekday,Violet,,N
+2027-12-07,"St Ambrose, bishop and doctor","St Ambrose",,Memorial,White,,N
+2027-12-08,"The Immaculate Conception of the Blessed Virgin Mary","Immaculate Conception",,Solemnity,White,,Y
+2027-12-09,"Thursday of the Second Week of Advent","Advent Week 2","St Juan Diego Cuauhtlatoatzin",Weekday,Violet,,N
+2027-12-10,"Friday of the Second Week of Advent","Advent Week 2","Our Lady of Loreto",Weekday,Violet,,N
+2027-12-11,"Saturday of the Second Week of Advent","Advent Week 2","St Damasus I, pope",Weekday,Violet,,N
+2027-12-12,"Third Sunday of Advent","3rd Sunday of Advent","Our Lady of Guadalupe (omitted)",Sunday,Rose,,Y
+2027-12-13,"St Lucy, virgin and martyr","St Lucy",,Memorial,Red,,N
+2027-12-14,"St John of the Cross, priest and doctor","St John of the Cross",,Memorial,White,,N
+2027-12-15,"Wednesday of the Third Week of Advent","Advent Week 3",,Weekday,Violet,,N
+2027-12-16,"Thursday of the Third Week of Advent","Advent Week 3",,Weekday,Violet,,N
+2027-12-17,"Advent Weekday, 17 December — O Sapientia","O Sapientia",,Weekday,Violet,,N
+2027-12-18,"Advent Weekday, 18 December — O Adonai","O Adonai",,Weekday,Violet,,N
+2027-12-19,"Fourth Sunday of Advent","4th Sunday of Advent",,Sunday,Violet,,Y
+2027-12-20,"Advent Weekday, 20 December — O Clavis David","O Clavis David",,Weekday,Violet,,N
+2027-12-21,"Advent Weekday, 21 December — O Oriens","O Oriens","St Peter Canisius, priest and doctor",Weekday,Violet,,N
+2027-12-22,"Advent Weekday, 22 December — O Rex Gentium","O Rex Gentium",,Weekday,Violet,,N
+2027-12-23,"Advent Weekday, 23 December — O Emmanuel","O Emmanuel","St John of Kanty, priest",Weekday,Violet,,N
+2027-12-24,"24 December — Christmas Eve","Christmas Eve",,Weekday,Violet,,Y
+2027-12-25,"The Nativity of the Lord","Christmas",,Solemnity,White,Y,Y
+2027-12-26,"The Holy Family of Jesus, Mary and Joseph","Holy Family","St Stephen, the first martyr (omitted)",Feast,White,,Y
+2027-12-27,"St John, apostle and evangelist","St John",,Feast,White,,Y
+2027-12-28,"The Holy Innocents, martyrs","Holy Innocents",,Feast,Red,,Y
+2027-12-29,"St Thomas Becket, bishop and martyr","St Thomas Becket",,Feast,Red,,Y
+2027-12-30,"Sixth Day within the Octave of the Nativity","Christmas Octave",,Weekday,White,,N
+2027-12-31,"Seventh Day within the Octave of the Nativity","Christmas Octave","St Sylvester I, pope",Weekday,White,,N
+</script>
+
 <aside id="ui">
   <h1>Annual Prayer Diary · 2027</h1>
-  <p class="hint">A5, one page per day. Fill the front-matter form, then print duplex.</p>
+  <p class="hint">A5, one page per day. Data comes from the CSV block in this file.</p>
+
+  <fieldset>
+    <legend>Calendar data</legend>
+    <input type="file" id="csvfile" accept=".csv,text/csv,text/plain">
+    <button class="ghost" id="csvreset">Use built-in CSV</button>
+    <div class="status" id="status"></div>
+  </fieldset>
 
   <fieldset>
     <legend>Title page</legend>
@@ -163,7 +548,7 @@
       <option value="sun">Sunday</option>
     </select>
     <div class="chk"><input id="f-yearp" type="checkbox" checked><label for="f-yearp" style="margin:0">Year-at-a-glance page</label></div>
-    <div class="chk"><input id="f-cellnames" type="checkbox" checked><label for="f-cellnames" style="margin:0">Print feast names inside grid cells</label></div>
+    <div class="chk"><input id="f-cellnames" type="checkbox" checked><label for="f-cellnames" style="margin:0">Print names inside grid cells</label></div>
     <div class="chk"><input id="f-list" type="checkbox" checked><label for="f-list" style="margin:0">List principal celebrations under the grid</label></div>
   </fieldset>
 
@@ -176,7 +561,7 @@
       <option value="8">8 mm</option>
       <option value="9">9 mm</option>
     </select>
-    <div class="chk"><input id="f-opt" type="checkbox" checked><label for="f-opt" style="margin:0">Show optional memorials in day headings</label></div>
+    <div class="chk"><input id="f-opt" type="checkbox" checked><label for="f-opt" style="margin:0">Show secondary title under the day</label></div>
     <div class="chk"><input id="f-num" type="checkbox"><label for="f-num" style="margin:0">Print page numbers (outer edge)</label></div>
     <div class="chk"><input id="f-mult4" type="checkbox"><label for="f-mult4" style="margin:0">Pad to a multiple of 4 pages (booklet binding)</label></div>
     <div class="legend">
@@ -187,7 +572,7 @@
   </fieldset>
 
   <button id="print">Print / Save as PDF</button>
-  <button class="ghost" id="reset">Reset to defaults</button>
+  <button class="ghost" id="reset">Reset everything</button>
   <div id="count"></div>
 </aside>
 
@@ -196,410 +581,155 @@
 <script>
 'use strict';
 /* ============================================================
-   1.  Calendar engine — England & Wales, 2027
+   1.  Constants
    ============================================================ */
 const YEAR = 2027;
-const MS   = 864e5;
-const U    = (y,m,d) => new Date(Date.UTC(y, m-1, d));
-const add  = (d,n) => new Date(d.getTime() + n*MS);
-const eq   = (a,b) => a.getTime() === b.getTime();
-const DN   = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
-const MN   = ['January','February','March','April','May','June','July','August',
-              'September','October','November','December'];
-const ord  = n => { const v=n%100, s=['th','st','nd','rd']; return n + (s[(v-20)%10] || s[v] || s[0]); };
+const MONTHS = ['January','February','March','April','May','June','July','August',
+                'September','October','November','December'];
+const DAYNAMES = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const HEX = { white:'#ffffff', red:'#b3202a', green:'#1f7a3d',
+              violet:'#6b3fa0', rose:'#d98aa8', black:'#191b1e' };
+const CNAME = { white:'White', red:'Red', green:'Green',
+                violet:'Violet', rose:'Rose', black:'Black' };
+const TYPES = new Set(['solemnity','feast','memorial','optional memorial',
+                       'sunday','weekday','commemoration','triduum']);
+const CSV_KEY = 'diary2027-csv';
+
+const $    = s => document.querySelector(s);
 const esc  = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const nl2br= s => esc(s).replace(/\n/g,'<br>');
-const dim  = (y,m) => new Date(Date.UTC(y,m,0)).getUTCDate();
-
-/* colours: letter -> [hex, name] */
-const COL = { w:['#ffffff','White'], r:['#b3202a','Red'], g:['#1f7a3d','Green'],
-              v:['#6b3fa0','Violet'], rose:['#d98aa8','Rose'], b:['#191b1e','Black'] };
-const PREC = { souls:78, sol:80, feast:60, mem:40, opt:30 };
-const RN   = { souls:'Commemoration', sol:'Solemnity', feast:'Feast',
-               mem:'Memorial', opt:'Optional memorial' };
-const HOLY = new Set(['1-6','5-6','6-29','8-15','11-1','12-25']);
-
-/* --- sanctoral calendar:  M-D | name | rank(sol|feast|mem|opt|souls) | colour --- */
-const SANCT = (`
-1-2|Sts Basil the Great and Gregory Nazianzen, bishops and doctors|mem|w
-1-3|The Most Holy Name of Jesus|opt|w
-1-7|St Raymond of Penyafort, priest|opt|w
-1-12|St Aelred of Rievaulx, abbot|opt|w
-1-13|St Hilary, bishop and doctor|opt|w
-1-17|St Antony, abbot|mem|w
-1-19|St Wulstan, bishop|opt|w
-1-20|St Fabian, pope and martyr, and St Sebastian, martyr|opt|r
-1-21|St Agnes, virgin and martyr|mem|r
-1-22|St Vincent, deacon and martyr|opt|r
-1-24|St Francis de Sales, bishop and doctor|mem|w
-1-25|The Conversion of St Paul the Apostle|feast|w
-1-26|Sts Timothy and Titus, bishops|mem|w
-1-27|St Angela Merici, virgin|opt|w
-1-28|St Thomas Aquinas, priest and doctor|mem|w
-1-31|St John Bosco, priest|mem|w
-2-2|The Presentation of the Lord|feast|w
-2-3|St Blaise, bishop and martyr, and St Ansgar, bishop|opt|r
-2-5|St Agatha, virgin and martyr|mem|r
-2-6|Sts Paul Miki and Companions, martyrs|mem|r
-2-8|St Josephine Bakhita, virgin|opt|w
-2-10|St Scholastica, virgin|mem|w
-2-11|Our Lady of Lourdes|opt|w
-2-14|Sts Cyril, monk, and Methodius, bishop, patrons of Europe|feast|w
-2-17|The Seven Holy Founders of the Servite Order|opt|w
-2-21|St Peter Damian, bishop and doctor|opt|w
-2-22|The Chair of St Peter the Apostle|feast|w
-2-23|St Polycarp, bishop and martyr|mem|r
-3-4|St Casimir|opt|w
-3-7|Sts Perpetua and Felicity, martyrs|mem|r
-3-8|St John of God, religious|opt|w
-3-9|St Frances of Rome, religious|opt|w
-3-17|St Patrick, bishop, patron of Ireland|feast|w
-3-18|St Cyril of Jerusalem, bishop and doctor|opt|w
-3-19|St Joseph, spouse of the Blessed Virgin Mary|sol|w
-3-23|St Turibius of Mogrovejo, bishop|opt|w
-3-25|The Annunciation of the Lord|sol|w
-4-2|St Francis of Paola, hermit|opt|w
-4-4|St Isidore, bishop and doctor|opt|w
-4-5|St Vincent Ferrer, priest|opt|w
-4-7|St John Baptist de la Salle, priest|mem|w
-4-11|St Stanislaus, bishop and martyr|mem|r
-4-13|St Martin I, pope and martyr|opt|r
-4-21|St Anselm, bishop and doctor|opt|w
-4-23|St George, martyr, patron of England|sol|r
-4-24|St Fidelis of Sigmaringen, priest and martyr|opt|r
-4-25|St Mark, evangelist|feast|r
-4-29|St Catherine of Siena, virgin and doctor, patron of Europe|feast|w
-4-30|St Pius V, pope|opt|w
-5-1|St Joseph the Worker|opt|w
-5-2|St Athanasius, bishop and doctor|mem|w
-5-3|Sts Philip and James, apostles|feast|r
-5-4|The English Martyrs|feast|r
-5-12|Sts Nereus and Achilleus, martyrs, and St Pancras, martyr|opt|r
-5-13|Our Lady of Fatima|opt|w
-5-14|St Matthias, apostle|feast|r
-5-18|St John I, pope and martyr|opt|r
-5-19|St Dunstan, bishop|opt|w
-5-20|Our Lord Jesus Christ, the Eternal High Priest|feast|w
-5-22|St Rita of Cascia, religious|opt|w
-5-25|St Bede the Venerable, priest and doctor|mem|w
-5-26|St Philip Neri, priest|mem|w
-5-27|St Augustine of Canterbury, bishop|feast|w
-5-31|The Visitation of the Blessed Virgin Mary|feast|w
-6-1|St Justin, martyr|mem|r
-6-2|Sts Marcellinus and Peter, martyrs|opt|r
-6-3|Sts Charles Lwanga and Companions, martyrs|mem|r
-6-5|St Boniface, bishop and martyr|mem|r
-6-6|St Norbert, bishop|opt|w
-6-9|St Columba, abbot|opt|w
-6-11|St Barnabas, apostle|mem|r
-6-13|St Antony of Padua, priest and doctor|mem|w
-6-16|St Richard of Chichester, bishop|opt|w
-6-19|St Romuald, abbot|opt|w
-6-20|St Alban, martyr|opt|r
-6-21|St Aloysius Gonzaga, religious|mem|w
-6-22|Sts John Fisher, bishop, and Thomas More, martyrs|feast|r
-6-23|St Etheldreda (Audrey), abbess|opt|w
-6-24|The Nativity of St John the Baptist|sol|w
-6-27|St Cyril of Alexandria, bishop and doctor|opt|w
-6-28|St Irenaeus, bishop and martyr|mem|r
-6-29|Sts Peter and Paul, apostles|sol|r
-6-30|The First Martyrs of the Holy Roman Church|opt|r
-7-1|St Oliver Plunket, bishop and martyr|opt|r
-7-3|St Thomas, apostle|feast|r
-7-4|St Elizabeth of Portugal|opt|w
-7-5|St Antony Zaccaria, priest|opt|w
-7-6|St Maria Goretti, virgin and martyr|opt|r
-7-9|Sts Augustine Zhao Rong, priest, and Companions, martyrs|opt|r
-7-11|St Benedict, abbot, patron of Europe|feast|w
-7-13|St Henry|opt|w
-7-14|St Camillus de Lellis, priest|opt|w
-7-15|St Bonaventure, bishop and doctor|mem|w
-7-16|Our Lady of Mount Carmel|opt|w
-7-20|St Apollinaris, bishop and martyr|opt|r
-7-21|St Lawrence of Brindisi, priest and doctor|opt|w
-7-22|St Mary Magdalene|feast|w
-7-23|St Bridget, religious, patron of Europe|feast|w
-7-24|St Charbel Makhlouf, priest|opt|w
-7-25|St James, apostle|feast|r
-7-26|Sts Joachim and Anne, parents of the Blessed Virgin Mary|mem|w
-7-29|Sts Martha, Mary and Lazarus|mem|w
-7-30|St Peter Chrysologus, bishop and doctor|opt|w
-7-31|St Ignatius of Loyola, priest|mem|w
-8-1|St Alphonsus Liguori, bishop and doctor|mem|w
-8-2|St Eusebius of Vercelli, bishop|opt|w
-8-4|St John Vianney, priest|mem|w
-8-5|The Dedication of the Basilica of St Mary Major|opt|w
-8-6|The Transfiguration of the Lord|feast|w
-8-7|St Sixtus II, pope, and Companions, martyrs, and St Cajetan, priest|opt|r
-8-8|St Dominic, priest|mem|w
-8-9|St Teresa Benedicta of the Cross, virgin and martyr, patron of Europe|feast|r
-8-10|St Lawrence, deacon and martyr|feast|r
-8-11|St Clare, virgin|mem|w
-8-12|St Jane Frances de Chantal, religious|opt|w
-8-13|Sts Pontian, pope, and Hippolytus, priest, martyrs|opt|r
-8-14|St Maximilian Mary Kolbe, priest and martyr|mem|r
-8-15|The Assumption of the Blessed Virgin Mary|sol|w
-8-16|St Stephen of Hungary|opt|w
-8-19|St John Eudes, priest|opt|w
-8-20|St Bernard, abbot and doctor|mem|w
-8-21|St Pius X, pope|mem|w
-8-22|The Queenship of the Blessed Virgin Mary|mem|w
-8-23|St Rose of Lima, virgin|opt|w
-8-24|St Bartholomew, apostle|feast|r
-8-25|St Louis, and St Joseph Calasanz, priest|opt|w
-8-26|Blessed Dominic of the Mother of God Barberi, priest|opt|w
-8-27|St Monica|mem|w
-8-28|St Augustine, bishop and doctor|mem|w
-8-29|The Passion of St John the Baptist|mem|r
-8-30|St Margaret Clitherow, St Anne Line and St Margaret Ward, martyrs|opt|r
-8-31|St Aidan, bishop, and the Saints of Lindisfarne|opt|w
-9-3|St Gregory the Great, pope and doctor|feast|w
-9-4|St Cuthbert, bishop|opt|w
-9-5|St Teresa of Calcutta, virgin|opt|w
-9-8|The Nativity of the Blessed Virgin Mary|feast|w
-9-9|St Peter Claver, priest|opt|w
-9-12|The Most Holy Name of Mary|opt|w
-9-13|St John Chrysostom, bishop and doctor|mem|w
-9-14|The Exaltation of the Holy Cross|feast|r
-9-15|Our Lady of Sorrows|mem|w
-9-16|Sts Cornelius, pope, and Cyprian, bishop, martyrs|mem|r
-9-17|St Robert Bellarmine, bishop and doctor|opt|w
-9-19|St Theodore of Canterbury, bishop|opt|w
-9-20|Sts Andrew Kim Taegon, Paul Chong Hasang and Companions, martyrs|mem|r
-9-21|St Matthew, apostle and evangelist|feast|r
-9-23|St Pius of Pietrelcina, priest|mem|w
-9-24|Our Lady of Walsingham|feast|w
-9-26|Sts Cosmas and Damian, martyrs|opt|r
-9-27|St Vincent de Paul, priest|mem|w
-9-29|Sts Michael, Gabriel and Raphael, archangels|feast|w
-9-30|St Jerome, priest and doctor|mem|w
-10-1|St Therese of the Child Jesus, virgin and doctor|mem|w
-10-2|The Holy Guardian Angels|mem|w
-10-4|St Francis of Assisi|mem|w
-10-6|St Bruno, priest|opt|w
-10-7|Our Lady of the Rosary|mem|w
-10-9|St John Henry Newman, priest|feast|w
-10-10|St Paulinus of York, bishop|opt|w
-10-12|St Wilfrid, bishop|opt|w
-10-13|St Edward the Confessor|opt|w
-10-15|St Teresa of Jesus, virgin and doctor|mem|w
-10-16|St Hedwig, religious, and St Margaret Mary Alacoque, virgin|opt|w
-10-17|St Ignatius of Antioch, bishop and martyr|mem|r
-10-18|St Luke, evangelist|feast|r
-10-19|Sts John de Brebeuf and Isaac Jogues, priests, and Companions, martyrs|opt|r
-10-22|St John Paul II, pope|opt|w
-10-23|St John of Capistrano, priest|opt|w
-10-24|St Anthony Mary Claret, bishop|opt|w
-10-25|The Forty Martyrs of England and Wales|feast|r
-10-26|Sts Chad and Cedd, bishops|opt|w
-10-28|Sts Simon and Jude, apostles|feast|r
-11-1|All Saints|sol|w
-11-2|The Commemoration of All the Faithful Departed (All Souls)|souls|b
-11-3|St Winefride, virgin|opt|w
-11-4|St Charles Borromeo, bishop|mem|w
-11-7|St Willibrord, bishop|opt|w
-11-9|The Dedication of the Lateran Basilica|feast|w
-11-10|St Leo the Great, pope and doctor|mem|w
-11-11|St Martin of Tours, bishop|mem|w
-11-12|St Josaphat, bishop and martyr|mem|r
-11-15|St Albert the Great, bishop and doctor|opt|w
-11-16|St Edmund of Abingdon, bishop, and St Margaret of Scotland|opt|w
-11-17|St Hilda, abbess, St Hugh of Lincoln, bishop, and St Elizabeth of Hungary|opt|w
-11-18|The Dedication of the Basilicas of Sts Peter and Paul, apostles|opt|w
-11-21|The Presentation of the Blessed Virgin Mary|mem|w
-11-22|St Cecilia, virgin and martyr|mem|r
-11-24|Sts Andrew Dung-Lac, priest, and Companions, martyrs|mem|r
-11-30|St Andrew, apostle, patron of Scotland|feast|r
-12-3|St Francis Xavier, priest|mem|w
-12-4|St John Damascene, priest and doctor|opt|w
-12-6|St Nicholas, bishop|opt|w
-12-7|St Ambrose, bishop and doctor|mem|w
-12-8|The Immaculate Conception of the Blessed Virgin Mary|sol|w
-12-9|St Juan Diego Cuauhtlatoatzin|opt|w
-12-10|Our Lady of Loreto|opt|w
-12-11|St Damasus I, pope|opt|w
-12-12|Our Lady of Guadalupe|opt|w
-12-13|St Lucy, virgin and martyr|mem|r
-12-14|St John of the Cross, priest and doctor|mem|w
-12-21|St Peter Canisius, priest and doctor|opt|w
-12-23|St John of Kanty, priest|opt|w
-12-26|St Stephen, the first martyr|feast|r
-12-27|St John, apostle and evangelist|feast|w
-12-28|The Holy Innocents, martyrs|feast|r
-12-29|St Thomas Becket, bishop and martyr|feast|r
-12-31|St Sylvester I, pope|opt|w
-`).trim().split('\n').map(line => {
-  const [k, name, rank, c] = line.split('|');
-  const [m, d] = k.split('-').map(Number);
-  return { m, d, name: name.trim(), rank: rank.trim(), c: (c || 'w').trim() };
-});
-
-function easter(y){
-  const a=y%19, b=Math.floor(y/100), c=y%100, d=Math.floor(b/4), e=b%4,
-        f=Math.floor((b+8)/25), g=Math.floor((b-f+1)/3), h=(19*a+b-d-g+15)%30,
-        i=Math.floor(c/4), k=c%4, l=(32+2*e+2*i-h-k)%7, m=Math.floor((a+11*h+22*l)/451),
-        mo=Math.floor((h+l-7*m+114)/31), da=(h+l-7*m+114)%31+1;
-  return U(y, mo, da);
-}
-
-function buildCalendar(y){
-  const E = easter(y);
-  const ash = add(E,-46), palm = add(E,-7), hThu = add(E,-3), gFri = add(E,-2), hSat = add(E,-1);
-  const asc = add(E,39), pent = add(E,49), trin = add(E,56), corp = add(E,63), heart = add(E,68);
-  let bapt = U(y,1,7); while (bapt.getUTCDay() !== 0) bapt = add(bapt,1);
-  let adv1 = U(y,11,27); while (adv1.getUTCDay() !== 0) adv1 = add(adv1,1);
-  const ck = add(adv1,-7), firstOT = add(bapt,7), ashSun = add(ash,4);
-
-  const ranges = [
-    [U(y,1,1), bapt, 'xmas'], [add(bapt,1), add(ash,-1), 'ot'],
-    [ash, add(hThu,-1), 'lent'], [hThu, add(E,7), 'easter'],
-    [add(E,8), add(pent,-1), 'easter'], [add(pent,1), add(adv1,-1), 'ot'],
-    [adv1, U(y,12,24), 'advent'], [U(y,12,25), U(y,12,31), 'xmas']
-  ];
-  const season = d => { for (const r of ranges) if (d >= r[0] && d <= r[1]) return r[2]; return 'ot'; };
-  const seaCol = (s,d) => {
-    if (s === 'ot') return 'g';
-    if (s === 'lent')   return Math.round((d - ashSun)/(7*MS)) === 3 ? 'rose' : 'v';
-    if (s === 'advent') return Math.round((d - adv1)/(7*MS)) === 2 ? 'rose' : 'v';
-    return 'w';
-  };
-  const otNum = sun => sun < ash ? 2 + Math.round((sun - firstOT)/(7*MS))
-                                 : 34 - Math.round((ck - sun)/(7*MS));
-  const R = (name,prec,colour,rank,major) => ({ name, prec, colour, rank, major: !!major });
-
-  const map = new Map();
-  for (let d = U(y,1,1); d.getUTCFullYear() === y; d = add(d,1)){
-    const s = season(d), sun = d.getUTCDay() === 0, sc = seaCol(s,d);
-    let r;
-    if      (eq(d, U(y,12,25)))  r = R('The Nativity of the Lord', 90, 'w', 'Solemnity', 1);
-    else if (eq(d, U(y,1,1)))    r = R('Mary, the Holy Mother of God', 90, 'w', 'Solemnity', 1);
-    else if (eq(d, U(y,1,6)))    r = R('The Epiphany of the Lord', 90, 'w', 'Solemnity', 1);
-    else if (eq(d, bapt))        r = R('The Baptism of the Lord', 75, 'w', 'Feast', 1);
-    else if (eq(d, ash))         r = R('Ash Wednesday', 90, 'v', 'Weekday', 1);
-    else if (eq(d, palm))        r = R('Palm Sunday of the Passion of the Lord', 90, 'r', 'Sunday', 1);
-    else if (eq(d, hThu))        r = R('Thursday of the Lord\u2019s Supper', 100, 'w', 'Paschal Triduum', 1);
-    else if (eq(d, gFri))        r = R('Friday of the Passion of the Lord', 100, 'r', 'Paschal Triduum', 1);
-    else if (eq(d, hSat))        r = R('Holy Saturday', 100, 'v', 'Paschal Triduum', 1);
-    else if (eq(d, E))           r = R('Easter Sunday of the Resurrection of the Lord', 90, 'w', 'Solemnity', 1);
-    else if (eq(d, add(E,7)))    r = R('Second Sunday of Easter (Divine Mercy Sunday)', 90, 'w', 'Sunday', 1);
-    else if (eq(d, asc))         r = R('The Ascension of the Lord', 90, 'w', 'Solemnity', 1);
-    else if (eq(d, pent))        r = R('Pentecost Sunday', 90, 'r', 'Solemnity', 1);
-    else if (eq(d, trin))        r = R('The Most Holy Trinity', 80, 'w', 'Solemnity', 1);
-    else if (eq(d, corp))        r = R('The Most Holy Body and Blood of Christ', 80, 'w', 'Solemnity', 1);
-    else if (eq(d, heart))       r = R('The Most Sacred Heart of Jesus', 80, 'w', 'Solemnity', 1);
-    else if (eq(d, ck))          r = R('Our Lord Jesus Christ, King of the Universe', 80, 'w', 'Solemnity', 1);
-    else if (d > E && d < add(E,7)) r = R('Easter Octave \u2014 ' + DN[d.getUTCDay()], 88, 'w', 'Easter Octave', 0);
-    else if (sun){
-      let nm, pr = (s === 'ot' || s === 'xmas') ? 70 : 90;
-      if (s === 'advent')      nm = ord(Math.round((d - adv1)/(7*MS)) + 1) + ' Sunday of Advent';
-      else if (s === 'lent')   nm = ord(Math.round((d - ashSun)/(7*MS)) + 1) + ' Sunday of Lent';
-      else if (s === 'easter') nm = ord(Math.round((d - E)/(7*MS)) + 1) + ' Sunday of Easter';
-      else if (s === 'xmas')   nm = d.getUTCMonth() === 11 ? 'The Holy Family of Jesus, Mary and Joseph'
-                                                           : 'Sunday of Christmas Time';
-      else                     nm = ord(otNum(d)) + ' Sunday in Ordinary Time';
-      r = R(nm, pr, sc, 'Sunday', pr >= 90);
-    } else {
-      let nm, pr = 20;
-      if (s === 'ot')          nm = 'Weekday of Ordinary Time (Week ' + otNum(add(d,-d.getUTCDay())) + ')';
-      else if (s === 'lent')  {nm = 'Weekday of Lent'; pr = 50; }
-      else if (s === 'easter') nm = 'Weekday of Easter';
-      else if (s === 'xmas')   nm = 'Weekday of Christmas Time';
-      else if (d.getUTCDate() <= 16) nm = 'Weekday of Advent';
-      else                    {nm = 'Weekday of Advent (17\u201324 December)'; pr = 50; }
-      r = R(nm, pr, sc, 'Weekday', 0);
-    }
-    map.set(d.getTime(), r);
-  }
-
-  const ann = U(y,3,25);
-  const annDate = (ann >= palm && ann <= add(E,6)) ? add(E,8) : ann;
-  for (const e of SANCT){
-    const dt = (e.m === 3 && e.d === 25) ? annDate : U(y, e.m, e.d);
-    const key = dt.getTime(), cur = map.get(key), pr = PREC[e.rank];
-    if (pr > cur.prec){
-      map.set(key, { name:e.name, prec:pr, colour:e.c || seaCol(season(dt), dt),
-                     rank:RN[e.rank], major: pr >= 60,
-                     other: cur.prec <= 50 ? cur.name : null });
-    } else if (pr >= 30 && cur.prec <= 50){
-      cur.other = cur.other ? cur.other + ' \u00b7 ' + e.name : e.name;
-    }
-  }
-  return map;
-}
-const CAL = buildCalendar(YEAR);
+const iso  = d => `${d.getUTCFullYear()}-${String(d.getUTCMonth()+1).padStart(2,'0')}-${String(d.getUTCDate()).padStart(2,'0')}`;
+const dim  = m => new Date(Date.UTC(YEAR, m, 0)).getUTCDate();
 
 /* ============================================================
-   2.  Short names for the calendar grid
+   2.  CSV parsing
    ============================================================ */
-const SHORT = {
-  'The Nativity of the Lord':'Nativity of the Lord',
-  'Mary, the Holy Mother of God':'Mary, Mother of God',
-  'The Epiphany of the Lord':'Epiphany',
-  'The Baptism of the Lord':'Baptism of the Lord',
-  'Palm Sunday of the Passion of the Lord':'Palm Sunday',
-  'Thursday of the Lord\u2019s Supper':'Maundy Thursday',
-  'Friday of the Passion of the Lord':'Good Friday',
-  'Easter Sunday of the Resurrection of the Lord':'Easter Sunday',
-  'Second Sunday of Easter (Divine Mercy Sunday)':'Divine Mercy Sunday',
-  'The Ascension of the Lord':'Ascension',
-  'Pentecost Sunday':'Pentecost',
-  'The Most Holy Trinity':'Trinity Sunday',
-  'The Most Holy Body and Blood of Christ':'Corpus Christi',
-  'The Most Sacred Heart of Jesus':'Sacred Heart',
-  'Our Lord Jesus Christ, King of the Universe':'Christ the King',
-  'The Holy Family of Jesus, Mary and Joseph':'Holy Family',
-  'The Presentation of the Lord':'Presentation',
-  'The Annunciation of the Lord':'Annunciation',
-  'The Transfiguration of the Lord':'Transfiguration',
-  'The Exaltation of the Holy Cross':'Holy Cross',
-  'The Assumption of the Blessed Virgin Mary':'Assumption',
-  'The Immaculate Conception of the Blessed Virgin Mary':'Immaculate Conception',
-  'The Nativity of St John the Baptist':'Birth of John the Baptist',
-  'The Conversion of St Paul the Apostle':'Conversion of St Paul',
-  'The Chair of St Peter the Apostle':'Chair of St Peter',
-  'The Visitation of the Blessed Virgin Mary':'Visitation',
-  'Sts Peter and Paul, apostles':'Sts Peter & Paul',
-  'The Passion of St John the Baptist':'Passion of John the Baptist',
-  'The Queenship of the Blessed Virgin Mary':'Queenship of Mary',
-  'The Nativity of the Blessed Virgin Mary':'Birth of Mary',
-  'The Most Holy Name of Mary':'Holy Name of Mary',
-  'Sts Michael, Gabriel and Raphael, archangels':'Archangels',
-  'The Holy Guardian Angels':'Guardian Angels',
-  'The Commemoration of All the Faithful Departed (All Souls)':'All Souls',
-  'The Dedication of the Lateran Basilica':'Lateran Basilica',
-  'Our Lord Jesus Christ, the Eternal High Priest':'Eternal High Priest',
-  'The Forty Martyrs of England and Wales':'Forty Martyrs',
-  'The Dedication of the Basilica of St Mary Major':'St Mary Major',
-  'The Dedication of the Basilicas of Sts Peter and Paul, apostles':'Basilicas of Peter & Paul'
-};
-function shortName(n){
-  if (SHORT[n]) return SHORT[n];
-  return n
-    .replace(/,?\s*patrons? of [A-Za-z ]+$/,'')
-    .replace(/ the Blessed Virgin Mary/g,'BVM')
-    .replace(/^The /,'')
-    .replace(/^Sts /,'SS ')
-    .replace(/,\s*(virgin and martyr|virgin and doctor|virgin|bishop and martyr|bishop and doctor|bishop|priest and martyr|priest and doctor|priest|deacon and martyr|abbot|abbess|religious|pope and martyr|pope|martyr|apostle|apostles)$/,'')
-    .trim();
+function parseCSV(text){
+  const rows = []; let row = [], field = '', q = false;
+  text = text.replace(/^\uFEFF/, '');
+  for (let i = 0; i < text.length; i++){
+    const c = text[i];
+    if (q){
+      if (c === '"'){ if (text[i+1] === '"'){ field += '"'; i++; } else q = false; }
+      else field += c;
+    } else if (c === '"') q = true;
+    else if (c === ','){ row.push(field); field = ''; }
+    else if (c === '\n'){ row.push(field); field = ''; rows.push(row); row = []; }
+    else if (c !== '\r') field += c;
+  }
+  if (field !== '' || row.length){ row.push(field); rows.push(row); }
+  return rows.filter(r => r.some(v => v.trim() !== ''));
+}
+
+function loadData(text){
+  const rows = parseCSV(text), errs = [], map = new Map();
+  if (!rows.length) return { map, errs:['The CSV is empty.'] };
+
+  const head = rows[0].map(h => h.trim().toLowerCase());
+  const col = (...aliases) => {
+    for (const a of aliases){ const i = head.indexOf(a); if (i >= 0) return i; }
+    return -1;
+  };
+  const iDate  = col('date');
+  const iLong  = col('long_title','long','long title','title');
+  const iShort = col('short_title','short','short title');
+  const iSec   = col('secondary_title','secondary','secondary title');
+  const iType  = col('type','rank','kind');
+  const iCol   = col('colour','color');
+  const iHoly  = col('holy_day','holyday','holy','obligation');
+  const iHigh  = col('highlight','list','principal');
+
+  if (iDate < 0 || iLong < 0){
+    errs.push('The header row must contain at least the columns "date" and "long_title".');
+    return { map, errs };
+  }
+  const yes = v => /^(y|yes|true|1)$/i.test((v || '').trim());
+
+  for (let r = 1; r < rows.length; r++){
+    const c = rows[r], line = r + 1;
+    const date = (c[iDate] || '').trim();
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date)){
+      errs.push(`Line ${line}: date "${date}" is not in YYYY-MM-DD form.`); continue;
+    }
+    const [y, m, d] = date.split('-').map(Number);
+    const dt = new Date(Date.UTC(y, m - 1, d));
+    if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== m - 1 || dt.getUTCDate() !== d){
+      errs.push(`Line ${line}: "${date}" is not a real date.`); continue;
+    }
+    if (y !== YEAR){
+      errs.push(`Line ${line}: "${date}" is outside ${YEAR} — ignored.`); continue;
+    }
+    let colour = ((iCol >= 0 ? c[iCol] : '') || 'green').trim().toLowerCase();
+    if (!HEX[colour]){
+      errs.push(`Line ${line}: colour "${colour}" is not one of White, Red, Green, Violet, Rose, Black — using Green.`);
+      colour = 'green';
+    }
+    const type = ((iType >= 0 ? c[iType] : '') || 'Weekday').trim();
+    if (!TYPES.has(type.toLowerCase()))
+      errs.push(`Line ${line}: type "${type}" is not recognised — printed as written.`);
+    if (map.has(date))
+      errs.push(`Line ${line}: ${date} appears twice — the later line wins.`);
+
+    const long = (c[iLong] || '').trim();
+    map.set(date, {
+      date, long,
+      short:  ((c[iShort] || '').trim() || long),
+      secondary: (c[iSec] || '').trim(),
+      type, colour,
+      holy:      iHoly >= 0 && yes(c[iHoly]),
+      highlight: iHigh >= 0 && yes(c[iHigh])
+    });
+  }
+  return { map, errs };
 }
 
 /* ============================================================
-   3.  Pagination — months always begin on a right-hand page
+   3.  State
+   ============================================================ */
+let DATA = new Map(), DATA_ERRS = [], DATA_MISSING = [], DATA_SOURCE = 'built-in';
+
+function applyCSV(text, source){
+  const { map, errs } = loadData(text);
+  DATA = map; DATA_ERRS = errs; DATA_SOURCE = source;
+  DATA_MISSING = [];
+  for (let m = 1; m <= 12; m++)
+    for (let d = 1; d <= dim(m); d++){
+      const k = `${YEAR}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+      if (!DATA.has(k)) DATA_MISSING.push(k);
+    }
+  render(); drawStatus();
+}
+
+function drawStatus(){
+  const el = $('#status');
+  const bits = [`${DATA.size} rows from ${DATA_SOURCE}`];
+  if (DATA_MISSING.length) bits.push(`${DATA_MISSING.length} dates missing`);
+  if (DATA_ERRS.length) bits.push(`${DATA_ERRS.length} warnings`);
+  el.className = 'status' + (DATA_ERRS.length || DATA_MISSING.length ? (DATA.size ? ' warn' : ' bad') : '');
+  let html = esc(bits.join(' \u00b7 '));
+  const list = [...DATA_ERRS, ...DATA_MISSING.slice(0, 4).map(d => `No row for ${d} — that page prints blank.`)];
+  if (list.length)
+    html += '<ul>' + list.slice(0, 8).map(t => `<li>${esc(t)}</li>`).join('') +
+            (list.length > 8 ? `<li>\u2026and ${list.length - 8} more</li>` : '') + '</ul>';
+  el.innerHTML = html;
+}
+
+/* ============================================================
+   4.  Pagination — every month opens on a right-hand page
    ============================================================ */
 function layout(cfg){
-  const pages = [{ t:'front' }];                        /* page 1                  */
-  if (cfg.yearPage){                                    /* year grid on a recto    */
+  const pages = [{ t:'front' }];
+  if (cfg.yearPage){
     if (pages.length % 2 === 0) pages.push({ t:'blank' });
     pages.push({ t:'year' });
   }
   for (let m = 1; m <= 12; m++){
-    /* pad so the month opener always falls on an odd (recto) page */
-    if (pages.length % 2 === 1) pages.push({ t:'blank' });   /* last page odd  -> 1 blank */
-    else                        pages.push({ t:'blank' }, { t:'blank' }); /* even -> 2 blanks */
+    /* last page odd -> one blank ; last page even -> two blanks */
+    if (pages.length % 2 === 1) pages.push({ t:'blank' });
+    else pages.push({ t:'blank' }, { t:'blank' });
     pages.push({ t:'month', m });
-    pages.push({ t:'blank' });                          /* blank verso after opener */
-    for (let d = U(YEAR,m,1); d.getUTCMonth() === m-1; d = add(d,1))
-      pages.push({ t:'day', date:d, rec:CAL.get(d.getTime()) });
+    pages.push({ t:'blank' });
+    for (let d = 1; d <= dim(m); d++) pages.push({ t:'day', date: new Date(Date.UTC(YEAR, m-1, d)) });
   }
   const mod = cfg.mult4 ? 4 : 2;
   while (pages.length % mod) pages.push({ t:'blank' });
@@ -607,15 +737,18 @@ function layout(cfg){
 }
 
 /* ============================================================
-   4.  Markup
+   5.  Page markup
    ============================================================ */
 function frontHTML(cfg){
   const note = cfg.note.trim();
   return `<section class="page front">
+    <div class="f-kicker">Annual Prayer Diary</div>
+    <div class="f-rule"></div>
     <h1 class="f-title">${esc(cfg.title)}</h1>
     ${cfg.sub ? `<p class="f-sub">${esc(cfg.sub)}</p>` : ''}
     <div class="f-year">${esc(cfg.year)}</div>
     <div class="f-note">
+      <div class="f-note-h">A note to the reader</div>
       ${note ? `<div class="f-note-b">${nl2br(note)}</div>` : `<div class="lines"></div>`}
     </div>
     <div class="f-foot">${cfg.binder ? 'Bound by ' + esc(cfg.binder) : ''}</div>
@@ -623,18 +756,20 @@ function frontHTML(cfg){
 }
 
 function yearHTML(cfg){
+  const dow = cfg.mon ? ['M','T','W','T','F','S','S'] : ['S','M','T','W','T','F','S'];
   let out = '';
   for (let m = 1; m <= 12; m++){
-    const lead = (U(YEAR,m,1).getUTCDay() - (cfg.mon ? 1 : 0) + 7) % 7;
-    const dow  = cfg.mon ? ['M','T','W','T','F','S','S'] : ['S','M','T','W','T','F','S'];
+    const lead = (new Date(Date.UTC(YEAR, m-1, 1)).getUTCDay() - (cfg.mon ? 1 : 0) + 7) % 7;
     let g = dow.map(h => `<div class="ym-h">${h}</div>`).join('');
     for (let i = 0; i < lead; i++) g += '<div class="ym-d"></div>';
-    for (let d = 1; d <= dim(YEAR,m); d++){
-      const dt = U(YEAR,m,d), r = CAL.get(dt.getTime()), sun = dt.getUTCDay() === 0;
-      g += `<div class="ym-d${sun?' sun':''}${r.major?' maj':''}"
-              style="--c:${COL[r.colour][0]}">${d}</div>`;
+    for (let d = 1; d <= dim(m); d++){
+      const dt = new Date(Date.UTC(YEAR, m-1, d));
+      const rec = DATA.get(iso(dt));
+      const sun = dt.getUTCDay() === 0, maj = rec && rec.highlight;
+      g += `<div class="ym-d${sun?' sun':''}${maj?' maj':''}"
+              style="--c:${rec ? HEX[rec.colour] : '#fff'}">${d}</div>`;
     }
-    out += `<div class="ym"><h3>${MN[m-1]}</h3><div class="ym-g">${g}</div></div>`;
+    out += `<div class="ym"><h3>${MONTHS[m-1]}</h3><div class="ym-g">${g}</div></div>`;
   }
   return `<section class="page yearpage">
     <div class="y-head">
@@ -647,40 +782,45 @@ function yearHTML(cfg){
 }
 
 function monthHTML(m, cfg){
-  const lead = (U(YEAR,m,1).getUTCDay() - (cfg.mon ? 1 : 0) + 7) % 7;
-  const dow  = cfg.mon ? ['Mon','Tue','Wed','Thu','Fri','Sat','Sun']
-                       : ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  const lead  = (new Date(Date.UTC(YEAR, m-1, 1)).getUTCDay() - (cfg.mon ? 1 : 0) + 7) % 7;
+  const dow   = cfg.mon ? ['Mon','Tue','Wed','Thu','Fri','Sat','Sun']
+                        : ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
   const cells = [];
   for (let i = 0; i < lead; i++) cells.push(null);
-  for (let d = 1; d <= dim(YEAR,m); d++) cells.push(d);
+  for (let d = 1; d <= dim(m); d++) cells.push(d);
   while (cells.length % 7) cells.push(null);
 
   let grid = dow.map(h => `<div class="dow">${h}</div>`).join('');
   const ev = [];
   for (const d of cells){
     if (d === null){ grid += '<div class="cell out"></div>'; continue; }
-    const dt = U(YEAR,m,d), r = CAL.get(dt.getTime()), sun = dt.getUTCDay() === 0;
-    if (r.major) ev.push({ d, r });
-    const name = (cfg.cellNames && (r.major || sun))
-      ? `<div class="c-nm">${esc(shortName(r.name))}</div>` : '';
-    grid += `<div class="cell${r.major?' maj':''}">
+    const dt = new Date(Date.UTC(YEAR, m-1, d)), rec = DATA.get(iso(dt));
+    const sun = dt.getUTCDay() === 0;
+    if (!rec){
+      grid += `<div class="cell"><div class="c-num${sun?' sun':''}">${d}</div>
+               <span class="c-bar" style="background:#fff"></span></div>`;
+      continue;
+    }
+    if (rec.highlight) ev.push({ d, rec });
+    const name = (cfg.cellNames && (rec.highlight || sun))
+      ? `<div class="c-nm">${esc(rec.short)}</div>` : '';
+    grid += `<div class="cell${rec.highlight?' maj':''}">
       <div class="c-num${sun?' sun':''}">${d}</div>${name}
-      <span class="c-bar" style="background:${COL[r.colour][0]}"></span></div>`;
+      <span class="c-bar" style="background:${HEX[rec.colour]}"></span></div>`;
   }
 
   const list = cfg.list && ev.length ? `
     <div class="m-sub">Principal celebrations</div>
-    <ul class="m-list">${ev.map(({d,r}) => `
+    <ul class="m-list">${ev.map(({d, rec}) => `
       <li>
-        <span class="m-dot" style="background:${COL[r.colour][0]}"></span>
+        <span class="m-dot" style="background:${HEX[rec.colour]}"></span>
         <span class="m-d">${d}</span>
-        <span class="m-n">${esc(r.name)}<span class="m-r">${esc(r.rank)}${
-          HOLY.has(m + '-' + d) ? ' \u00b7 Holy Day of Obligation' : ''}</span></span>
+        <span class="m-n">${esc(rec.long)}<span class="m-r">${esc(rec.type)}${rec.holy ? ' \u00b7 Holy Day of Obligation' : ''}</span></span>
       </li>`).join('')}</ul>` : '';
 
   return `<section class="page month">
     <div class="m-head">
-      <h1 class="m-name">${MN[m-1]}</h1>
+      <h1 class="m-name">${MONTHS[m-1]}</h1>
       <div class="m-year">${YEAR}</div>
     </div>
     <div class="m-bar"></div>
@@ -689,41 +829,50 @@ function monthHTML(m, cfg){
   </section>`;
 }
 
-function dayHTML(date, r, num, cfg){
-  const uk = `${DN[date.getUTCDay()]} ${date.getUTCDate()} ${MN[date.getUTCMonth()]}`;
-  const holy = HOLY.has((date.getUTCMonth()+1) + '-' + date.getUTCDate());
-  const also = (cfg.showOpt && r.other) ? `<div class="also">Also today: ${esc(r.other)}</div>` : '';
+function dayHTML(dt, rec, num, cfg){
+  const uk = `${DAYNAMES[dt.getUTCDay()]} ${dt.getUTCDate()} ${MONTHS[dt.getUTCMonth()]} ${dt.getUTCFullYear()}`;
+  const pn = cfg.numbers ? `<div class="pn ${num % 2 ? 'right' : 'left'}">${num}</div>` : '';
+
+  if (!rec)
+    return `<section class="page day">
+      <h2 class="date">${uk}</h2>
+      <div class="underline" style="background:#fff"></div>
+      <div class="celeb" style="font-style:normal;color:#b3202a">No CSV row for ${iso(dt)}</div>
+      <div class="rank">&nbsp;</div>
+      <div class="lines"></div>${pn}
+    </section>`;
+
+  const also = (cfg.showOpt && rec.secondary)
+    ? `<div class="also">Also today: ${esc(rec.secondary)}</div>` : '';
   return `<section class="page day">
     <h2 class="date">${uk}</h2>
-    <div class="underline" style="background:${COL[r.colour][0]}"></div>
-    <div class="celeb">${esc(r.name)}${also}</div>
-    <div class="rank">${esc(r.rank)} ${holy ? ' \u00b7 Holy Day of Obligation' : ''}</div>
-    <div class="lines"></div>
-    ${cfg.numbers ? `<div class="pn ${num % 2 ? 'right' : 'left'}">${num}</div>` : ''}
+    <div class="underline" style="background:${HEX[rec.colour]}"></div>
+    <div class="celeb">${esc(rec.long)}${also}</div>
+    <div class="rank">${esc(rec.type)} \u00b7 ${esc(CNAME[rec.colour] || 'Green')}${rec.holy ? ' \u00b7 Holy Day of Obligation' : ''}</div>
+    <div class="lines"></div>${pn}
   </section>`;
 }
 
 /* ============================================================
-   5.  Render / form
+   6.  Render / form
    ============================================================ */
-const $  = s => document.querySelector(s);
 const book = $('#book');
 
 function readCfg(){
   return {
-    title:  ($('#f-title').value.trim()  || 'Prayer Diary'),
+    title:  ($('#f-title').value.trim() || 'Prayer Diary'),
     sub:    $('#f-sub').value.trim(),
-    year:   ($('#f-year').value.trim()   || String(YEAR)),
+    year:   ($('#f-year').value.trim()  || String(YEAR)),
     binder: $('#f-binder').value.trim(),
     note:   $('#f-note').value,
     lh:     $('#f-lh').value,
     mon:    $('#f-week').value === 'mon',
-    yearPage: $('#f-yearp').checked,
-    cellNames:$('#f-cellnames').checked,
-    list:   $('#f-list').checked,
-    showOpt:$('#f-opt').checked,
-    numbers:$('#f-num').checked,
-    mult4:  $('#f-mult4').checked
+    yearPage:  $('#f-yearp').checked,
+    cellNames: $('#f-cellnames').checked,
+    list:      $('#f-list').checked,
+    showOpt:   $('#f-opt').checked,
+    numbers:   $('#f-num').checked,
+    mult4:     $('#f-mult4').checked
   };
 }
 
@@ -737,42 +886,68 @@ function render(){
     out[i] = p.t === 'front' ? frontHTML(cfg)
            : p.t === 'year'  ? yearHTML(cfg)
            : p.t === 'month' ? monthHTML(p.m, cfg)
-           : p.t === 'day'   ? dayHTML(p.date, p.rec, n, cfg)
+           : p.t === 'day'   ? dayHTML(p.date, DATA.get(iso(p.date)), n, cfg)
            : '<section class="page blank"></section>';
   }
   book.innerHTML = out.join('');
   $('#count').textContent = pages.length + ' pages \u00b7 A5';
-  try { localStorage.setItem('diary2027', JSON.stringify(cfg)); } catch(e){}
+  try { localStorage.setItem('diary2027-form', JSON.stringify(cfg)); } catch(e){}
 }
 
+/* ---------------- restore form ---------------- */
 try {
-  const saved = JSON.parse(localStorage.getItem('diary2027') || 'null');
+  const saved = JSON.parse(localStorage.getItem('diary2027-form') || 'null');
   if (saved){
     if (saved.title) $('#f-title').value = saved.title;
-    $('#f-sub').value = saved.sub || '';
+    $('#f-sub').value    = saved.sub || '';
     if (saved.year) $('#f-year').value = saved.year;
     $('#f-binder').value = saved.binder || '';
-    $('#f-note').value = saved.note || '';
-    $('#f-lh').value = saved.lh || '7';
-    $('#f-week').value = saved.mon === false ? 'sun' : 'mon';
-    $('#f-yearp').checked = saved.yearPage !== false;
+    $('#f-note').value   = saved.note || '';
+    $('#f-lh').value     = saved.lh || '7';
+    $('#f-week').value   = saved.mon === false ? 'sun' : 'mon';
+    $('#f-yearp').checked     = saved.yearPage  !== false;
     $('#f-cellnames').checked = saved.cellNames !== false;
-    $('#f-list').checked = saved.list !== false;
-    $('#f-opt').checked = saved.showOpt !== false;
-    $('#f-num').checked = !!saved.numbers;
-    $('#f-mult4').checked = !!saved.mult4;
+    $('#f-list').checked      = saved.list      !== false;
+    $('#f-opt').checked       = saved.showOpt   !== false;
+    $('#f-num').checked       = !!saved.numbers;
+    $('#f-mult4').checked     = !!saved.mult4;
   }
 } catch(e){}
 
+/* ---------------- wiring ---------------- */
 let t;
-$('#ui').addEventListener('input', () => { clearTimeout(t); t = setTimeout(render, 250); });
-$('#ui').addEventListener('change', () => { clearTimeout(t); t = setTimeout(render, 50); });
-$('#print').addEventListener('click', () => window.print());
-$('#reset').addEventListener('click', () => {
-  localStorage.removeItem('diary2027'); location.reload();
+$('#ui').addEventListener('input',  () => { clearTimeout(t); t = setTimeout(render, 250); });
+$('#ui').addEventListener('change', () => { clearTimeout(t); t = setTimeout(render, 60); });
+
+$('#csvfile').addEventListener('change', e => {
+  const f = e.target.files && e.target.files[0];
+  if (!f) return;
+  const rd = new FileReader();
+  rd.onload = () => {
+    const text = String(rd.result);
+    if (DATA.size) try { localStorage.setItem(CSV_KEY, text); } catch(_){}
+    applyCSV(text, f.name);
+  };
+  rd.readAsText(f);
 });
 
-render();
+$('#csvreset').addEventListener('click', () => {
+  try { localStorage.removeItem(CSV_KEY); } catch(_){}
+  $('#csvfile').value = '';
+  applyCSV(EMBEDDED, 'built-in');
+});
+
+$('#print').addEventListener('click', () => window.print());
+$('#reset').addEventListener('click', () => {
+  try { localStorage.removeItem('diary2027-form'); localStorage.removeItem(CSV_KEY); } catch(_){}
+  location.reload();
+});
+
+/* ---------------- boot ---------------- */
+const EMBEDDED = $('#csv-embedded').textContent;
+let storedCSV = null;
+try { storedCSV = localStorage.getItem(CSV_KEY); } catch(_){}
+applyCSV(storedCSV || EMBEDDED, storedCSV ? 'saved CSV' : 'built-in');
 </script>
 </body>
 </html>
