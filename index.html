@@ -558,8 +558,6 @@ const MONTHS = ['January','February','March','April','May','June','July','August
 const DAYNAMES = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 const HEX = { white:'#ffffff', red:'#b3202a', green:'#1f7a3d',
               violet:'#6b3fa0', rose:'#d98aa8', black:'#191b1e' };
-const CNAME = { white:'White', red:'Red', green:'Green',
-                violet:'Violet', rose:'Rose', black:'Black' };
 const TYPES = new Set(['solemnity','feast','memorial','optional memorial',
                        'sunday','weekday','commemoration','triduum']);
 const CSV_KEY = 'diary2027-csv';
@@ -569,6 +567,16 @@ const esc  = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>'
 const nl2br= s => esc(s).replace(/\n/g,'<br>');
 const iso  = d => `${d.getUTCFullYear()}-${String(d.getUTCMonth()+1).padStart(2,'0')}-${String(d.getUTCDate()).padStart(2,'0')}`;
 const dim  = m => new Date(Date.UTC(YEAR, m, 0)).getUTCDate();
+
+/* Rank wording. "Weekday" carries no information the date does not already
+   give, so it is never printed; colour words are never printed either.       */
+const WEEKDAY = /^weekday$/i;
+const rankLine = rec => {
+  const bits = [];
+  if (rec.type && !WEEKDAY.test(rec.type)) bits.push(rec.type);
+  if (rec.holy) bits.push('Holy Day of Obligation');
+  return bits.join(' \u00b7 ');
+};
 
 /* ============================================================
    2.  CSV parsing
@@ -748,7 +756,7 @@ function monthHTML(m, cfg){
       <li>
         <span class="m-dot" style="background:${HEX[rec.colour]}"></span>
         <span class="m-d">${d}</span>
-        <span class="m-n">${esc(rec.long)}<span class="m-r">${esc(rec.type)}${rec.holy ? ' \u00b7 Holy Day of Obligation' : ''}</span></span>
+        <span class="m-n">${esc(rec.long)}${rankLine(rec) ? `<span class="m-r">${esc(rankLine(rec))}</span>` : ''}</span>
       </li>`).join('')}</ul>` : '';
 
   return `<section class="page month">
@@ -777,11 +785,12 @@ function dayHTML(dt, rec, num, cfg){
 
   const also = (cfg.showOpt && rec.secondary)
     ? `<div class="also">Also today: ${esc(rec.secondary)}</div>` : '';
+  const rank = rankLine(rec);
   return `<section class="page day">
     <h2 class="date">${uk}</h2>
     <div class="underline" style="background:${HEX[rec.colour]}"></div>
     <div class="celeb">${esc(rec.long)}${also}</div>
-    <div class="rank">${esc(rec.type)} \u00b7 ${esc(CNAME[rec.colour] || 'Green')}${rec.holy ? ' \u00b7 Holy Day of Obligation' : ''}</div>
+    <div class="rank">${rank ? esc(rank) : '&nbsp;'}</div>
     <div class="lines"></div>${pn}
   </section>`;
 }
