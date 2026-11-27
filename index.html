@@ -63,18 +63,13 @@
   .pn.right{right:12mm} .pn.left{left:12mm}
 
   /* ---------- title page ---------- */
-  .front{justify-content:flex-start;text-align:center;padding-top:26mm}
-  .f-kicker{font:600 7.6pt system-ui,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:#7a8494}
-  .f-rule{height:.6mm;width:26mm;background:#1b3a63;margin:6mm auto}
-  .f-title{font-size:25pt;line-height:1.15;margin:8mm 0 4mm;font-weight:400}
+  .front{justify-content:flex-start;text-align:center;padding-top:42mm}
+  .f-title{font-size:25pt;line-height:1.15;margin:0 0 4mm;font-weight:400}
   .f-sub{font-size:10.5pt;font-style:italic;color:#4a5462;margin:0 6mm}
   .f-year{font:400 12pt system-ui,sans-serif;letter-spacing:.32em;color:#4a5462;margin-top:8mm}
   .f-note{text-align:left;margin-top:12mm;flex:1;display:flex;flex-direction:column;min-height:0}
-  .f-note-h{font:600 7.4pt system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;
-            color:#7a8494;margin-bottom:3mm}
   .f-note-b{font-size:10.2pt;line-height:1.55}
-  .f-foot{font:7.6pt system-ui,sans-serif;color:#6b7684;letter-spacing:.1em;margin-top:7mm;
-          border-top:.2mm solid #e2e7ee;padding-top:3mm}
+  .f-foot{font:7.6pt system-ui,sans-serif;color:#6b7684;letter-spacing:.1em;margin-top:7mm}
 
   /* ---------- month page ---------- */
   .month{padding-top:12mm}
@@ -106,26 +101,6 @@
   .m-n{line-height:1.28}
   .m-r{display:block;font:600 5.6pt system-ui,sans-serif;letter-spacing:.13em;text-transform:uppercase;
        color:#8b95a2;margin-top:.5mm}
-
-  /* ---------- year page ---------- */
-  .yearpage{padding-top:13mm}
-  .y-head{display:flex;align-items:flex-end;justify-content:space-between}
-  .y-title{font-size:20pt;margin:0;font-weight:400;line-height:1}
-  .y-kick{font:600 7.2pt system-ui,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:#7a8494}
-  .y-bar{height:.8mm;background:#1b3a63;margin:3.5mm 0 5mm}
-  .year{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(4,1fr);
-        gap:4mm 5mm;flex:1;min-height:0}
-  .ym{display:flex;flex-direction:column;min-height:0}
-  .ym h3{font:600 7.4pt system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;
-         margin:0 0 1.4mm;color:#1b3a63}
-  .ym-g{display:grid;grid-template-columns:repeat(7,1fr);gap:.25mm;flex:1;min-height:0}
-  .ym-h{font:600 3.6pt system-ui,sans-serif;color:#9aa4b2;text-align:center;line-height:1.6}
-  .ym-d{position:relative;display:flex;align-items:center;justify-content:center;
-        font:400 4.5pt/1 system-ui,sans-serif;color:#3d4753;min-height:2.6mm}
-  .ym-d.sun{color:#b3202a}
-  .ym-d.maj{font-weight:700}
-  .ym-d.maj::after{content:"";position:absolute;left:8%;right:8%;bottom:0;height:.7mm;
-                   background:var(--c,#fff);outline:.08mm solid rgba(0,0,0,.15)}
 
   /* ---------------- print ---------------- */
   @page{size:A5;margin:0}
@@ -537,17 +512,11 @@ date,long_title,short_title,secondary_title,type,colour,holy_day,highlight
     <label for="f-binder">Name of the bookbinder</label>
     <input id="f-binder" type="text" value="" placeholder="e.g. J. Smith, Bookbinder">
     <label for="f-note">A note to the reader</label>
-    <textarea id="f-note" placeholder="Leave blank to print ruled lines for handwriting."></textarea>
+    <textarea id="f-note" placeholder="Leave blank for a plain title page."></textarea>
   </fieldset>
 
   <fieldset>
     <legend>Calendar pages</legend>
-    <label for="f-week">Weeks begin on</label>
-    <select id="f-week">
-      <option value="mon" selected>Monday (UK convention)</option>
-      <option value="sun">Sunday</option>
-    </select>
-    <div class="chk"><input id="f-yearp" type="checkbox" checked><label for="f-yearp" style="margin:0">Year-at-a-glance page</label></div>
     <div class="chk"><input id="f-cellnames" type="checkbox" checked><label for="f-cellnames" style="margin:0">Print names inside grid cells</label></div>
     <div class="chk"><input id="f-list" type="checkbox" checked><label for="f-list" style="margin:0">List principal celebrations under the grid</label></div>
   </fieldset>
@@ -719,10 +688,6 @@ function drawStatus(){
    ============================================================ */
 function layout(cfg){
   const pages = [{ t:'front' }];
-  if (cfg.yearPage){
-    if (pages.length % 2 === 0) pages.push({ t:'blank' });
-    pages.push({ t:'year' });
-  }
   for (let m = 1; m <= 12; m++){
     /* last page odd -> one blank ; last page even -> two blanks */
     if (pages.length % 2 === 1) pages.push({ t:'blank' });
@@ -742,49 +707,17 @@ function layout(cfg){
 function frontHTML(cfg){
   const note = cfg.note.trim();
   return `<section class="page front">
-    <div class="f-kicker">Annual Prayer Diary</div>
-    <div class="f-rule"></div>
     <h1 class="f-title">${esc(cfg.title)}</h1>
     ${cfg.sub ? `<p class="f-sub">${esc(cfg.sub)}</p>` : ''}
     <div class="f-year">${esc(cfg.year)}</div>
-    <div class="f-note">
-      <div class="f-note-h">A note to the reader</div>
-      ${note ? `<div class="f-note-b">${nl2br(note)}</div>` : `<div class="lines"></div>`}
-    </div>
-    <div class="f-foot">${cfg.binder ? 'Bound by ' + esc(cfg.binder) : ''}</div>
-  </section>`;
-}
-
-function yearHTML(cfg){
-  const dow = cfg.mon ? ['M','T','W','T','F','S','S'] : ['S','M','T','W','T','F','S'];
-  let out = '';
-  for (let m = 1; m <= 12; m++){
-    const lead = (new Date(Date.UTC(YEAR, m-1, 1)).getUTCDay() - (cfg.mon ? 1 : 0) + 7) % 7;
-    let g = dow.map(h => `<div class="ym-h">${h}</div>`).join('');
-    for (let i = 0; i < lead; i++) g += '<div class="ym-d"></div>';
-    for (let d = 1; d <= dim(m); d++){
-      const dt = new Date(Date.UTC(YEAR, m-1, d));
-      const rec = DATA.get(iso(dt));
-      const sun = dt.getUTCDay() === 0, maj = rec && rec.highlight;
-      g += `<div class="ym-d${sun?' sun':''}${maj?' maj':''}"
-              style="--c:${rec ? HEX[rec.colour] : '#fff'}">${d}</div>`;
-    }
-    out += `<div class="ym"><h3>${MONTHS[m-1]}</h3><div class="ym-g">${g}</div></div>`;
-  }
-  return `<section class="page yearpage">
-    <div class="y-head">
-      <div><div class="y-kick">The Year at a Glance</div><h1 class="y-title">${YEAR}</h1></div>
-      <div class="m-year">England &amp; Wales</div>
-    </div>
-    <div class="y-bar"></div>
-    <div class="year">${out}</div>
+    <div class="f-note">${note ? `<div class="f-note-b">${nl2br(note)}</div>` : ''}</div>
+    ${cfg.binder ? `<div class="f-foot">Bound by ${esc(cfg.binder)}</div>` : ''}
   </section>`;
 }
 
 function monthHTML(m, cfg){
-  const lead  = (new Date(Date.UTC(YEAR, m-1, 1)).getUTCDay() - (cfg.mon ? 1 : 0) + 7) % 7;
-  const dow   = cfg.mon ? ['Mon','Tue','Wed','Thu','Fri','Sat','Sun']
-                        : ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  const lead  = (new Date(Date.UTC(YEAR, m-1, 1)).getUTCDay() + 6) % 7;
+  const dow   = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
   const cells = [];
   for (let i = 0; i < lead; i++) cells.push(null);
   for (let d = 1; d <= dim(m); d++) cells.push(d);
@@ -866,8 +799,6 @@ function readCfg(){
     binder: $('#f-binder').value.trim(),
     note:   $('#f-note').value,
     lh:     $('#f-lh').value,
-    mon:    $('#f-week').value === 'mon',
-    yearPage:  $('#f-yearp').checked,
     cellNames: $('#f-cellnames').checked,
     list:      $('#f-list').checked,
     showOpt:   $('#f-opt').checked,
@@ -884,7 +815,6 @@ function render(){
   for (let i = 0; i < pages.length; i++){
     const p = pages[i], n = i + 1;
     out[i] = p.t === 'front' ? frontHTML(cfg)
-           : p.t === 'year'  ? yearHTML(cfg)
            : p.t === 'month' ? monthHTML(p.m, cfg)
            : p.t === 'day'   ? dayHTML(p.date, DATA.get(iso(p.date)), n, cfg)
            : '<section class="page blank"></section>';
@@ -904,8 +834,6 @@ try {
     $('#f-binder').value = saved.binder || '';
     $('#f-note').value   = saved.note || '';
     $('#f-lh').value     = saved.lh || '7';
-    $('#f-week').value   = saved.mon === false ? 'sun' : 'mon';
-    $('#f-yearp').checked     = saved.yearPage  !== false;
     $('#f-cellnames').checked = saved.cellNames !== false;
     $('#f-list').checked      = saved.list      !== false;
     $('#f-opt').checked       = saved.showOpt   !== false;
