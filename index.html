@@ -24,11 +24,16 @@
       border-radius:6px;font:inherit;font-size:13px;background:#fbfcfe;color:inherit}
   input[type=file]{padding:4px;font-size:11.5px}
   textarea{min-height:76px;resize:vertical}
+  /* the CSV / markdown editor */
+  #csv-edit{font:11px/1.45 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;min-height:190px;
+            max-height:52vh;white-space:pre;overflow:auto;tab-size:2;letter-spacing:0}
   .chk{display:flex;align-items:center;gap:7px;margin:7px 0;font-weight:500;font-size:12.5px}
   .chk input{margin:0}
   button{width:100%;padding:10px;margin-top:8px;border:0;border-radius:7px;background:#1b3a63;color:#fff;
          font:600 13px system-ui,sans-serif;cursor:pointer}
   button.ghost{background:#eef2f8;color:#1b3a63}
+  .row{display:flex;gap:6px}
+  .row button{margin-top:6px}
   #count{margin-top:10px;font-size:11.5px;color:#6b7684;text-align:center}
   .status{font-size:11.5px;line-height:1.42;margin-top:8px;padding:8px 9px;border-radius:6px;
           background:#f1f7f2;color:#2c5c3a}
@@ -36,6 +41,7 @@
   .status.bad{background:#fdf1f1;color:#8a1f1f}
   .status ul{margin:5px 0 0 14px;padding:0}
   .status li{margin:1px 0}
+  .status .saved{display:block;margin-top:4px;font-size:11px;opacity:.85}
   .legend{display:flex;flex-wrap:wrap;gap:5px 10px;margin-top:8px}
   .legend i{display:inline-flex;align-items:center;gap:4px;font-style:normal;font-size:11px;color:#49525e}
   .legend b{width:14px;height:8px;border:.5px solid rgba(0,0,0,.28);display:inline-block}
@@ -118,8 +124,9 @@
      CALENDAR DATA — everything from here to the closing tag is a plain
      CSV file. Columns: date, long_title, short_title, secondary_title,
      type, colour, holy_day, highlight.
-     To edit outside the browser: select this block, save as
-     calendar-2027.csv, open in Excel/Numbers/Sheets, then use "Load CSV".
+     You can edit it in the sidebar text box; changes are kept in this
+     browser's localStorage. To edit elsewhere: select this block, save as
+     calendar-2027.csv, open in Excel/Numbers/Sheets, then "Load CSV".
      ================================================================== -->
 <script type="text/plain" id="csv-embedded">
 date,long_title,short_title,secondary_title,type,colour,holy_day,highlight
@@ -496,6 +503,12 @@ date,long_title,short_title,secondary_title,type,colour,holy_day,highlight
 
   <fieldset>
     <legend>Calendar data</legend>
+    <label for="csv-edit">CSV / markdown editor</label>
+    <textarea id="csv-edit" spellcheck="false" autocomplete="off" autocapitalize="off" wrap="off"></textarea>
+    <div class="row">
+      <button id="csvsave">Save changes</button>
+      <button class="ghost" id="csvrevert">Revert</button>
+    </div>
     <input type="file" id="csvfile" accept=".csv,text/csv,text/plain">
     <button class="ghost" id="csvreset">Use built-in CSV</button>
     <div class="status" id="status"></div>
@@ -664,8 +677,10 @@ function loadData(text){
    3.  State
    ============================================================ */
 let DATA = new Map(), DATA_ERRS = [], DATA_MISSING = [], DATA_SOURCE = 'built-in';
+let LAST_SAVED = '';          // human-readable stamp of the last localStorage write
+let SAVED_STATE = 'clean';    // 'clean' | 'dirty' | 'error'
 
-function applyCSV(text, source){
+function applyCSV(text, source, syncEditor){
   const { map, errs } = loadData(text);
   DATA = map; DATA_ERRS = errs; DATA_SOURCE = source;
   DATA_MISSING = [];
@@ -674,7 +689,25 @@ function applyCSV(text, source){
       const k = `${YEAR}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
       if (!DATA.has(k)) DATA_MISSING.push(k);
     }
+  const ed = $('#csv-edit');
+  if (syncEditor !== false && ed.value !== text) ed.value = text;
   render(); drawStatus();
+}
+
+/* ---- localStorage helpers ---- */
+function persistCSV(text){
+  try {
+    localStorage.setItem(CSV_KEY, text);
+    LAST_SAVED = new Date().toLocaleTimeString();
+    SAVED_STATE = 'clean';
+    return true;
+  } catch (e){
+    SAVED_STATE = 'error';
+    return false;
+  }
+}
+function storedCSV(){
+  try { return localStorage.getItem(CSV_KEY); } catch(e){ return null; }
 }
 
 function drawStatus(){
@@ -683,7 +716,12 @@ function drawStatus(){
   if (DATA_MISSING.length) bits.push(`${DATA_MISSING.length} dates missing`);
   if (DATA_ERRS.length) bits.push(`${DATA_ERRS.length} warnings`);
   el.className = 'status' + (DATA_ERRS.length || DATA_MISSING.length ? (DATA.size ? ' warn' : ' bad') : '');
+
   let html = esc(bits.join(' \u00b7 '));
+  if (SAVED_STATE === 'error')      html += '<span class="saved">\u26a0 Could not write to this browser\u2019s storage (private mode?).</span>';
+  else if (SAVED_STATE === 'dirty') html += '<span class="saved">\u2022 Unsaved changes in the editor</span>';
+  else if (LAST_SAVED)              html += `<span class="saved">\u2713 Saved in this browser at ${esc(LAST_SAVED)}</span>`;
+
   const list = [...DATA_ERRS, ...DATA_MISSING.slice(0, 4).map(d => `No row for ${d} — that page prints blank.`)];
   if (list.length)
     html += '<ul>' + list.slice(0, 8).map(t => `<li>${esc(t)}</li>`).join('') +
@@ -852,9 +890,69 @@ try {
 } catch(e){}
 
 /* ---------------- wiring ---------------- */
-let t;
-$('#ui').addEventListener('input',  () => { clearTimeout(t); t = setTimeout(render, 250); });
-$('#ui').addEventListener('change', () => { clearTimeout(t); t = setTimeout(render, 60); });
+let tForm, tCSV;
+
+$('#ui').addEventListener('input', e => {
+  if (e.target.id === 'csv-edit') return;          // handled separately
+  clearTimeout(tForm); tForm = setTimeout(render, 250);
+});
+$('#ui').addEventListener('change', e => {
+  if (e.target.id === 'csv-edit') return;
+  clearTimeout(tForm); tForm = setTimeout(render, 60);
+});
+
+/* ---- markdown / CSV editor ---- */
+const ed = $('#csv-edit');
+
+ed.addEventListener('input', () => {
+  SAVED_STATE = 'dirty';
+  drawStatus();
+  clearTimeout(tCSV);
+  tCSV = setTimeout(() => {                        // live preview + autosave
+    const text = ed.value;
+    applyCSV(text, 'editor', false);
+    persistCSV(text);
+    drawStatus();
+  }, 500);
+});
+
+ed.addEventListener('keydown', e => {
+  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 's'){
+    e.preventDefault();
+    clearTimeout(tCSV);
+    const text = ed.value;
+    applyCSV(text, 'editor', false);
+    persistCSV(text);
+    drawStatus();
+  }
+});
+
+$('#csvsave').addEventListener('click', () => {
+  clearTimeout(tCSV);
+  const text = ed.value;
+  applyCSV(text, 'editor', false);
+  persistCSV(text);
+  drawStatus();
+});
+
+/* revert the editor to whatever is stored (or the built-in block) */
+$('#csvrevert').addEventListener('click', () => {
+  clearTimeout(tCSV);
+  const stored = storedCSV();
+  applyCSV(stored || EMBEDDED, stored ? 'saved CSV' : 'built-in');
+  SAVED_STATE = 'clean';
+  if (!stored) LAST_SAVED = '';
+  drawStatus();
+});
+
+ed.addEventListener('blur', () => {               // flush anything pending
+  if (!tCSV) return;
+  clearTimeout(tCSV); tCSV = null;
+  const text = ed.value;
+  applyCSV(text, 'editor', false);
+  persistCSV(text);
+  drawStatus();
+});
 
 $('#csvfile').addEventListener('change', e => {
   const f = e.target.files && e.target.files[0];
@@ -862,16 +960,21 @@ $('#csvfile').addEventListener('change', e => {
   const rd = new FileReader();
   rd.onload = () => {
     const text = String(rd.result);
-    if (DATA.size) try { localStorage.setItem(CSV_KEY, text); } catch(_){}
-    applyCSV(text, f.name);
+    applyCSV(text, f.name);                        // fills the editor
+    persistCSV(text);
+    $('#csvfile').value = '';
+    drawStatus();
   };
   rd.readAsText(f);
 });
 
 $('#csvreset').addEventListener('click', () => {
+  clearTimeout(tCSV);
   try { localStorage.removeItem(CSV_KEY); } catch(_){}
   $('#csvfile').value = '';
   applyCSV(EMBEDDED, 'built-in');
+  LAST_SAVED = ''; SAVED_STATE = 'clean';
+  drawStatus();
 });
 
 $('#print').addEventListener('click', () => window.print());
@@ -882,9 +985,13 @@ $('#reset').addEventListener('click', () => {
 
 /* ---------------- boot ---------------- */
 const EMBEDDED = $('#csv-embedded').textContent;
-let storedCSV = null;
-try { storedCSV = localStorage.getItem(CSV_KEY); } catch(_){}
-applyCSV(storedCSV || EMBEDDED, storedCSV ? 'saved CSV' : 'built-in');
+const stored = storedCSV();
+if (stored){
+  LAST_SAVED = 'a previous session';
+  applyCSV(stored, 'saved CSV');
+} else {
+  applyCSV(EMBEDDED, 'built-in');
+}
 </script>
 </body>
 </html>
