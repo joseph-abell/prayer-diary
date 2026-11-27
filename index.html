@@ -612,10 +612,10 @@ const dim  = m => new Date(Date.UTC(YEAR, m, 0)).getUTCDate();
 
 /* Rank wording. "Weekday" carries no information the date does not already
    give, so it is never printed; colour words are never printed either.       */
-const WEEKDAY = /^weekday$/i;
+const NO_RANK = /^(weekday|sunday?)$/i;
 const rankLine = rec => {
   const bits = [];
-  if (rec.type && !WEEKDAY.test(rec.type)) bits.push(rec.type);
+  if (rec.type && !NO_RANK.test(rec.type)) bits.push(rec.type);
   if (rec.holy) bits.push('Holy Day of Obligation');
   return bits.join(' \u00b7 ');
 };
